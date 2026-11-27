@@ -108,17 +108,10 @@ public class MainHub extends Lobby {
     //npcs
 
     private void spawnAllNpcs() {
-        //random minigame npc
-        randomGameNpc = spawnNpc(
-            "random-game",
-            player -> {
-                int random = ThreadLocalRandom.current().nextInt(MinigameManager.getMinigames().size());
-                MinigameManager.getMinigames().get(random).onLobbyJoin(player);
-            }
-        );
-
         //minigame npcs
         for (MinigameType mgt : MinigameType.values()) {
+            if (!mgt.isEnabled()) continue;
+
             Minigame npcMinigame = MinigameManager.getMinigame(mgt.nameTag);
             if (npcMinigame == null) {
                 BrlnsReb.logger.error("§cMainHub: No such minigame nametag (from config): " + mgt.nameTag);
@@ -138,6 +131,16 @@ public class MainHub extends Lobby {
                 ThreadLocalRandom.current().nextInt(90, 100)
             );
         }
+
+        //random minigame npc
+        if (mgtNpcMap.isEmpty()) return;
+        randomGameNpc = spawnNpc(
+            "random-game",
+            player -> {
+                int random = ThreadLocalRandom.current().nextInt(MinigameManager.getMinigames().size());
+                MinigameManager.getMinigames().get(random).onLobbyJoin(player);
+            }
+        );
     }
 
     private void updateNpcSubtitle(NPCEntity npc, Minigame npcMinigame) {

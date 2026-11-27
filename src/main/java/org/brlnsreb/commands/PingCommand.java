@@ -1,6 +1,8 @@
 package org.brlnsreb.commands;
 
 import org.brlnsreb.tasks.CheckPingTask;
+import org.brlnsreb.utils.config.Configs;
+import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.messages.Messages;
 import org.brlnsreb.utils.messages.ChatMsgs.Alignment;
 import org.powernukkitx.Player;
@@ -52,7 +54,7 @@ public class PingCommand extends Command implements BrlnsCommand {
                     "§eAverage Ping/Latency: " + health.color + median + "ms",
                     "§eConnection Health: " + health.str,
                     "§eConnection Stability: " + stability.str,
-                    "§eServer Location: §dEUROPE"
+                    "§eServer Location: §d" + YamlUtil.getStr("server-location", Configs.getGlobalConfig())
                 );
 
                 return CommandResult.success();

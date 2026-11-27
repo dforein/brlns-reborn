@@ -1,7 +1,9 @@
 package org.brlnsreb.core.minigame;
 
+import org.brlnsreb.minigames.mm.MurderMystery;
+
 public enum MinigameType {
-    MURDER_MYSTERY(1, "mm", "§aMurder§2Mystery", "§aM§2M");
+    MURDER_MYSTERY(1, "mm", "§aMurder§2Mystery", "§aM§2M", MurderMystery.class);
 
     public static final int size = MinigameType.values().length;
 
@@ -11,14 +13,17 @@ public enum MinigameType {
     public final String displayNameTagP;
     public final String displayNameTagY;
     public final String prefix;
+    public final Class<? extends Minigame> clazz;
+    private boolean enabled = false;
 
-    private MinigameType(int id, String nameTag, String displayName, String prefix) {
+    private MinigameType(int id, String nameTag, String displayName, String prefix, Class<? extends Minigame> clazz) {
         this.id = id;
         this.nameTag = nameTag;
         this.displayName = "§l" + displayName;
         this.displayNameTagP = "§l§d" + nameTag.toUpperCase() + "§r";
         this.displayNameTagY = "§l§e" + nameTag.toUpperCase() + "§r";
         this.prefix = "§l" + prefix + " §r";
+        this.clazz = clazz;
     }
     
     public static MinigameType fromId(int id) {
@@ -34,4 +39,7 @@ public enum MinigameType {
         }
         return null;
     }
+
+    public void enable() { enabled = true; }
+    public boolean isEnabled() { return enabled; }
 }

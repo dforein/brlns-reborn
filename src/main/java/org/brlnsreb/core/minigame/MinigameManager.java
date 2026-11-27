@@ -3,17 +3,32 @@ package org.brlnsreb.core.minigame;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.minigame.match.Match;
-import org.brlnsreb.minigames.mm.MurderMystery;
+import org.brlnsreb.utils.config.Configs;
+import org.powernukkitx.utils.Config;
 
 public class MinigameManager {
     
-    private static List<? extends Minigame> minigames;
+    private static final List<Minigame> minigames = new ArrayList<>();
 
     public MinigameManager() {
-        minigames = List.of(
-            new MurderMystery(MinigameType.MURDER_MYSTERY)
-        );
+        Config globalConfig = Configs.getGlobalConfig();
+        for (MinigameType mgt : MinigameType.values()) {
+            if (globalConfig.getBoolean("enabled-minigames." + mgt.nameTag)) {
+                mgt.enable();
+            }
+        }
+
+        for (MinigameType mgt : MinigameType.values()) {
+            if (!mgt.isEnabled()) continue;
+            try {
+                minigames.add(mgt.clazz.getDeclaredConstructor(MinigameType.class).newInstance(mgt));
+                BrlnsReb.logger.info("MinigameManager: "+mgt.displayName+" §rinitialized");
+            } catch (Exception e) {
+                BrlnsReb.logger.error("§cMinigameManager: Minigame initialization failed for "+mgt.displayName+" §r§c:", e);
+            }
+        }
     }
 
     public static void forceStop() {
@@ -35,7 +50,7 @@ public class MinigameManager {
         return null;
     }
 
-    public static List<? extends Minigame> getMinigames() {
+    public static List<Minigame> getMinigames() {
         return minigames;
     }
 
