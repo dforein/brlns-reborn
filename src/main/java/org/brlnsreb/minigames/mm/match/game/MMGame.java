@@ -124,8 +124,8 @@ public class MMGame extends GameExpand implements GameTeam {
         player.setAllowFlight(true);
         player.setFlying(true);
 
-        scheduler.scheduleDelayedTask(BrlnsReb.instance, () -> playDeadBodyAnimation(player), 20);
-        scheduler.scheduleDelayedTask(BrlnsReb.instance, () -> playDeadBodyAnimation(player), 60);
+        scheduler.scheduleDelayedTask(() -> playDeadBodyAnimation(player), 20);
+        scheduler.scheduleDelayedTask(() -> playDeadBodyAnimation(player), 60);
     }
 
     private void playDeadBodyAnimation(Player player) {
@@ -193,7 +193,7 @@ public class MMGame extends GameExpand implements GameTeam {
                 }
             }
         };
-        scheduler.scheduleRepeatingTask(BrlnsReb.instance, checkPosTask, 10);
+        scheduler.scheduleRepeatingTask(checkPosTask, 10);
     }
 
     protected void updatePregameScoreboards(String formattedTime) {
@@ -226,8 +226,8 @@ public class MMGame extends GameExpand implements GameTeam {
             }
 
             MMRole role = switch (i) {
-                case 0 -> MMRole.MURDERER;
-                case 1 -> MMRole.SHERIFF;
+                case 0  -> MMRole.MURDERER;
+                case 1  -> MMRole.SHERIFF;
                 default -> MMRole.INNOCENT;
             };
             setRole(shuffledPlayers.get(i), role);
@@ -245,14 +245,14 @@ public class MMGame extends GameExpand implements GameTeam {
                 bossBar.updateGameBossBars();
             }
         };
-        scheduler.scheduleRepeatingTask(BrlnsReb.instance, updateUiTask, config.getInt("game.ui-update-ticks"));
+        scheduler.scheduleRepeatingTask(updateUiTask, config.getInt("game.ui-update-ticks"));
 
         //spawn gold
         gold.startSpawning();
 
         //player check at game start
         if (config.getBoolean("game.check-players-at-game-start") && players.size() != 2) {     //2 players (sheriff and murderer) are an exception
-            scheduler.scheduleDelayedTask(BrlnsReb.instance, this::checkWinConditions, 20);      //end the game directly if the players aren't enough
+            scheduler.scheduleDelayedTask(this::checkWinConditions, 20);      //end the game directly if the players aren't enough
         }
     }
 
@@ -271,12 +271,12 @@ public class MMGame extends GameExpand implements GameTeam {
         //title message
         String titlePath = switch (role) {
             case MURDERER -> "title.murderer";
-            case SHERIFF -> "title.sheriff";
+            case SHERIFF  -> "title.sheriff";
             case INNOCENT -> "title.innocent";
         };
         String subtitlePath = switch (role) {
             case MURDERER -> "title.murderer-sub";
-            case SHERIFF -> "title.sheriff-sub";
+            case SHERIFF  -> "title.sheriff-sub";
             case INNOCENT -> "title.innocent-sub";
         };
         player.sendTitle(
@@ -418,9 +418,7 @@ public class MMGame extends GameExpand implements GameTeam {
     private void sheriffKillsInnocent() {
         if (friendlyFireDeath) {
             msgUtil.broadcastPresetPrefix("sheriff-friendly-fire-death");
-            scheduler.scheduleTask(BrlnsReb.instance, 
-                () -> getMatch().onDeath(sheriff, null)
-            );
+            scheduler.scheduleTask(() -> getMatch().onDeath(sheriff, null));
         } else {
             msgUtil.broadcastPresetPrefix("sheriff-friendly-fire");
         }

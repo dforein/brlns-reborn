@@ -31,7 +31,7 @@ public class MMItemManager extends ItemManager {
 
         switch (gameData.role) {
             case MURDERER -> giveMurdererItems(player);
-            case SHERIFF -> giveSheriffItems(player);
+            case SHERIFF  -> giveSheriffItems(player);
             case INNOCENT -> {}
         }
     }
@@ -106,13 +106,12 @@ public class MMItemManager extends ItemManager {
 
         if (game.isEnding()) return;
         
-        scheduler.scheduleDelayedTask(BrlnsReb.instance,
+        scheduler.scheduleDelayedTask(
             () -> {
                 if (game.isInGame() && game.getPlayers().contains(murderer)) {
                     game.getMsgUtil().sendPresetMessagePrefix(murderer, "lights-out-over");
                 }
-            },
-            blindnessDuration
+            }, blindnessDuration
         );
     }
 

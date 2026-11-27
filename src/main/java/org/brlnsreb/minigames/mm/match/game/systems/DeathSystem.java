@@ -22,7 +22,6 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import org.cloudburstmc.protocol.bedrock.data.actor.ActorFlags;
 
-import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.minigames.mm.match.game.MMGame;
 import org.brlnsreb.minigames.mm.match.game.entities.DeadBodyEntity;
@@ -84,18 +83,10 @@ public class DeathSystem {
         body.setDataFlag(ActorFlags.INVISIBLE, true);
         body.spawnToAll();
 
-        scheduler.scheduleDelayedTask(BrlnsReb.instance, 
-            () -> body.setDataFlag(ActorFlags.INVISIBLE, false), 
-            2);
-        scheduler.scheduleDelayedTask(BrlnsReb.instance, 
-            () -> body.playAnimation(body.getAnimation()), 
-            3);
-        scheduler.scheduleDelayedTask(BrlnsReb.instance, 
-            () -> body.playAnimation(body.getStaticAnimation()),
-            20);
-        scheduler.scheduleDelayedTask(BrlnsReb.instance,
-            () -> body.playAnimation(body.getStaticAnimation()), 
-            60);
+        scheduler.scheduleDelayedTask(() -> body.setDataFlag(ActorFlags.INVISIBLE, false), 2);
+        scheduler.scheduleDelayedTask(() -> body.playAnimation(body.getAnimation()), 3);
+        scheduler.scheduleDelayedTask(() -> body.playAnimation(body.getStaticAnimation()), 20);
+        scheduler.scheduleDelayedTask(() -> body.playAnimation(body.getStaticAnimation()), 60);
     }
     
     private void dropRedstone(Position pos) {

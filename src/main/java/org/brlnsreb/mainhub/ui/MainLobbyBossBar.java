@@ -45,7 +45,7 @@ public class MainLobbyBossBar extends BossBarAbstract {
     }
 
     public void startBossBarUpdates(Level level) {
-        BrlnsReb.getScheduler().scheduleRepeatingTask(BrlnsReb.instance,
+        BrlnsReb.getScheduler().scheduleRepeatingTask(
             () -> {
                 for (Player player : level.getPlayers().values()) {
                     this.updateLobbyBossBar((CustomPlayer) player);
@@ -70,7 +70,7 @@ public class MainLobbyBossBar extends BossBarAbstract {
                 int[] colorIndex = {0};
 
                 TaskHandler[] taskRef = new TaskHandler[1];
-                taskRef[0] = BrlnsReb.getScheduler().scheduleRepeatingTask(BrlnsReb.instance,
+                taskRef[0] = BrlnsReb.getScheduler().scheduleRepeatingTask(
                     () -> {
                         int index = colorIndex[0];
                         if (index >= colors.size()) {

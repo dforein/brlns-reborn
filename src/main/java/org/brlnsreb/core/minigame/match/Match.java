@@ -223,17 +223,17 @@ public abstract class Match {
 
     public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) {
         switch (state.current) {
-            case WAITING_LOBBY, LOBBY_COUNTDOWN: return waitingLobby.onItemHeld(player, event);
-            case PREGAME_COUNTDOWN, IN_GAME, ENDING: return game.getListenerAccess().onItemHeld(player, event);
-            default: return false;
+            case WAITING_LOBBY, LOBBY_COUNTDOWN:        return waitingLobby.onItemHeld(player, event);
+            case PREGAME_COUNTDOWN, IN_GAME, ENDING:    return game.getListenerAccess().onItemHeld(player, event);
+            default:                                    return false;
         }
     }
 
     public boolean onItemDrop(CustomPlayer player, PlayerDropItemEvent event) {
         switch (state.current) {
-            case WAITING_LOBBY, LOBBY_COUNTDOWN: return false;
-            case PREGAME_COUNTDOWN, IN_GAME, ENDING: return game.getListenerAccess().onItemDrop(player, event);
-            default: return false;
+            case WAITING_LOBBY, LOBBY_COUNTDOWN:        return false;
+            case PREGAME_COUNTDOWN, IN_GAME, ENDING:    return game.getListenerAccess().onItemDrop(player, event);
+            default:                                    return false;
         }
     }
 

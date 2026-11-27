@@ -164,7 +164,7 @@ public class AccountsManager {
         FriendsManager.removeOnlineFriend(data);
         data.resetData();
 
-        scheduler.scheduleTask(BrlnsReb.instance, () -> updatePlayer(player, player.getName()));
+        scheduler.scheduleTask(() -> updatePlayer(player, player.getName()));
 
         return outcome;
     }

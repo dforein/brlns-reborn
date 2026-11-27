@@ -43,16 +43,16 @@ public class MinigameLobby extends Lobby {
             player -> MainHub.instance.onJoin(player),
             false
         );
-        BrlnsReb.getScheduler().scheduleRepeatingTask(BrlnsReb.instance, 
-            () -> updateBackToHubNpcSubtitle(), 
+        BrlnsReb.getScheduler().scheduleRepeatingTask(
+            this::updateBackToHubNpcSubtitle, 
             ThreadLocalRandom.current().nextInt(190, 210)
         );
 
         //holos
 
         this.mainHolo = createHologram("main");
-        BrlnsReb.getScheduler().scheduleRepeatingTask(BrlnsReb.instance, 
-            () -> updateMainHolo(), 
+        BrlnsReb.getScheduler().scheduleRepeatingTask(
+            this::updateMainHolo, 
             ThreadLocalRandom.current().nextInt(190, 210)
         );
 

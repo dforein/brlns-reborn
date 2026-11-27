@@ -26,7 +26,7 @@ public class MMBossBar extends BossBarAbstract {
 
         switch (gameData.role) {
             case INNOCENT -> updateExpAndGold(player, gameData);
-            case SHERIFF -> updateExp(player, gameData);
+            case SHERIFF  -> updateExp(player, gameData);
             case MURDERER -> {
                 if (game.getTimer().getSecondsRemaining() <= timeStartTracking) updateExpAndDistance(player, gameData);
             }

@@ -231,7 +231,7 @@ public abstract class Game {
         
         endGame();
 
-        scheduler.scheduleDelayedTask(BrlnsReb.instance, () -> {
+        scheduler.scheduleDelayedTask(() -> {
             match.onEnding();
             map.close();
         }, config.getInt("game.ending-duration") * 20);

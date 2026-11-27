@@ -50,7 +50,7 @@ public abstract class Minigame {
         for (Match match : pendingMatches) match.forceStop();
         pendingMatches.clear();
 
-        BrlnsReb.getScheduler().scheduleDelayedTask(BrlnsReb.instance, () -> createNewPendingMatch(), 5);
+        BrlnsReb.getScheduler().scheduleDelayedTask(() -> createNewPendingMatch(), 5);
     }
 
 

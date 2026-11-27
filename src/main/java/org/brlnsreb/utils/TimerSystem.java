@@ -39,7 +39,7 @@ public class TimerSystem {
         };
 
         if (onTick != null) onTick.run();   //first run (0 seconds)
-        BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(BrlnsReb.instance, task, 20, 20);
+        BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(task, 20, 20);
     }
     
     public void stop() {

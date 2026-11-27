@@ -121,7 +121,7 @@ public class MainHub extends Lobby {
         for (MinigameType mgt : MinigameType.values()) {
             Minigame npcMinigame = MinigameManager.getMinigame(mgt.nameTag);
             if (npcMinigame == null) {
-                BrlnsReb.logger.error("§cNo such minigame nametag (from config): " + mgt.nameTag);
+                BrlnsReb.logger.error("§cMainHub: No such minigame nametag (from config): " + mgt.nameTag);
                 continue;
             }
 
@@ -133,7 +133,7 @@ public class MainHub extends Lobby {
 
             mgtNpcMap.put(mgt, npc);
 
-            BrlnsReb.getScheduler().scheduleRepeatingTask(BrlnsReb.instance, 
+            BrlnsReb.getScheduler().scheduleRepeatingTask(
                 () -> updateNpcSubtitle(npc, npcMinigame), 
                 ThreadLocalRandom.current().nextInt(90, 100)
             );
@@ -212,7 +212,7 @@ public class MainHub extends Lobby {
             }
         };
 
-        BrlnsReb.getScheduler().scheduleRepeatingTask(BrlnsReb.instance, launchersTask, 2);
+        BrlnsReb.getScheduler().scheduleRepeatingTask(launchersTask, 2);
     }
 
     public Config getConfig() { 

@@ -24,8 +24,8 @@ public class MainLobbyMessages {
     }
 
     public void startMessagesRotation(int seconds) {
-        BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(BrlnsReb.instance, 
-            () -> sendMessageAndRotate(),
+        BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(
+            this::sendMessageAndRotate,
             seconds*20, seconds*20
         );
     }

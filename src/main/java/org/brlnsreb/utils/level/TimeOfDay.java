@@ -18,11 +18,11 @@ public enum TimeOfDay {
 
     public static TimeOfDay get(String timeName) {
         return switch (timeName.toLowerCase()) {
-            case "day" -> DAY;
-            case "sunset" -> SUNSET;
-            case "night" -> NIGHT;
+            case "day"      -> DAY;
+            case "sunset"   -> SUNSET;
+            case "night"    -> NIGHT;
             case "midnight" -> MIDNIGHT;
-            default -> null;
+            default         -> null;
         };
     }
 

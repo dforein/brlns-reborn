@@ -115,13 +115,7 @@ public class BrlnsReb extends PluginBase {
         underMaintenance = maintenance.getBoolean("server-under-maintenance");
         loadAllLevels = underMaintenance ? maintenance.getBoolean("load-all-levels") : false;
 
-        server = getServer();
-        var settings = server.getSettings();
-        settings.levelSettings().loadAllLevels(false);
-        settings.gameplaySettings().forceResources(true);
-        settings.playerSettings().savePlayerData(false);
-        server.setDifficulty(2);
-        settings.save();
+        setSettings();
 
         LevelManager.init();
 
@@ -177,6 +171,25 @@ public class BrlnsReb extends PluginBase {
             saveResource(mgt.nameTag + "/messages.yml", false);
             saveResource(mgt.nameTag + "/maps.yml", false);
         }
+    }
+
+    private void setSettings() {
+        server = getServer();
+        var settings = server.getSettings();
+
+        settings.baseSettings().safeSpawn(false);
+        settings.baseSettings().xboxAuth(false);
+        settings.levelSettings().loadAllLevels(false);
+        settings.gameplaySettings().spawnProtection(0);
+        settings.gameplaySettings().forceResources(true);
+        settings.gameplaySettings().achievements(false);
+        settings.gameplaySettings().announceAchievements(false);
+        settings.gameplaySettings().enableXpOrbs(false);
+        settings.gameplaySettings().enableHunger(false);
+        settings.playerSettings().savePlayerData(false);
+        server.setDifficulty(2);
+
+        settings.save();
     }
 
     private void prepareMainHub() {

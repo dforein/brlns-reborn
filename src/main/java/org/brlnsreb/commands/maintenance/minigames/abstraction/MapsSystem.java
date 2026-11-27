@@ -38,7 +38,7 @@ public class MapsSystem extends FormAbstract {
         this.mgt = mgt;
         this.maps = Configs.getConfig(mgt.nameTag + "/maps.yml");
 
-        BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(BrlnsReb.instance, 
+        BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(
             () -> {
                 removeOfflinePlayers(minMaxMap);
                 removeOfflinePlayers(spawnsMap);

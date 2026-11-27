@@ -167,10 +167,10 @@ public class CustomPlayer extends Player {
 
     public void setPresetNameTag() {
         switch (this.state) {
-            case LOBBY -> this.setNameTag(this.grayNameTag);
-            case WAITING_LOBBY -> this.setNameTag(this.greenNameTag);
-            case DEATH_LOBBY -> this.setNameTag("§l§fGHOST§r " + data.name);
-            default -> BrlnsReb.logger.alert("CustomPlayer::resetNameTag, unrecognized state: " + state.toString());
+            case LOBBY          -> this.setNameTag(this.grayNameTag);
+            case WAITING_LOBBY  -> this.setNameTag(this.greenNameTag);
+            case DEATH_LOBBY    -> this.setNameTag("§l§fGHOST§r " + data.name);
+            default -> BrlnsReb.logger.alert("CustomPlayer::setPresetNameTag, unrecognized state: " + state.toString());
         } 
     }
 

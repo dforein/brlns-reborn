@@ -19,10 +19,10 @@ public enum Weather {
 
     public static Weather get(String weatherName) {
         return switch (weatherName.toLowerCase()) {
-            case "clear" -> CLEAR;
-            case "rain" -> RAIN;
-            case "storm" -> STORM;
-            default -> null;
+            case "clear"    -> CLEAR;
+            case "rain"     -> RAIN;
+            case "storm"    -> STORM;
+            default         -> null;
         };
     }
 

@@ -59,9 +59,9 @@ public class MagicStaff {
 
     public static void onSnowballHit(Position pos) {
         for (int i = 0; i < 20; i++) {
-            BrlnsReb.getScheduler().scheduleDelayedTask(BrlnsReb.instance,
-                () -> pos.level.addParticle(new LavaParticle(pos)), 
-            i);
+            BrlnsReb.getScheduler().scheduleDelayedTask(
+                () -> pos.level.addParticle(new LavaParticle(pos)), i
+            );
         }
     }
     

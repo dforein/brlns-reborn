@@ -55,9 +55,9 @@ public class ChatListener implements Listener {
         }
 
         String formatted = switch (player.state) {
-            case PLAYING -> player.ingameChatNameTag + "§7: ";
-            case SPECTATOR -> ChatMsgs.SPEC_PFX + player.data.name + ": ";
-            default -> (player.data.getFloorLevel() < 1000 ? " " : "") + player.getNameTag() + "§7: ";
+            case PLAYING    -> player.ingameChatNameTag + "§7: ";
+            case SPECTATOR  -> ChatMsgs.SPEC_PFX + player.data.name + ": ";
+            default         -> (player.data.getFloorLevel() < 1000 ? " " : "") + player.getNameTag() + "§7: ";
         } + event.getMessage();
 
         filterPlayerBySenderLevel(event);

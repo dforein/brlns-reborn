@@ -29,15 +29,12 @@ public class HubCommand extends Command implements BrlnsCommand {
         CustomPlayer player = (CustomPlayer) sender;
         
         switch (player.state) {
-            case LOBBY:
-                MainHub.instance.onJoin(player);
-                break;
-
-            default:
+            case LOBBY -> MainHub.instance.onJoin(player);
+            default -> {
                 Match match = player.matchCurrent;
                 if (match != null) match.onLeave(player);
                 player.minigameCurrent.onLobbyJoin(player);
-                break;
+            }
         }
         
         return true;

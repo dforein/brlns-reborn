@@ -72,7 +72,7 @@ public abstract class WaitingLobby extends Lobby {
         this.secondsCountdown = globalConfig.getInt("match.waiting-lobby.countdown-seconds");
         this.secondsShortenedCountdown = globalConfig.getInt("match.waiting-lobby.shortened-countdown-seconds");
 
-        BrlnsReb.getScheduler().scheduleDelayedTask(BrlnsReb.instance, 
+        BrlnsReb.getScheduler().scheduleDelayedTask(
             () -> spawnNpc(
                 "leave",
                 player -> {
@@ -99,7 +99,7 @@ public abstract class WaitingLobby extends Lobby {
                 );
             }
         };
-        BrlnsReb.getScheduler().scheduleRepeatingTask(BrlnsReb.instance, updateUiTask, 10);
+        BrlnsReb.getScheduler().scheduleRepeatingTask(updateUiTask, 10);
 
         initVotingSystems();
         requireVotingForm();

@@ -5,7 +5,6 @@ import org.powernukkitx.entity.item.EntityItem;
 import org.powernukkitx.item.Item;
 import org.powernukkitx.level.Position;
 import org.powernukkitx.math.Vector3;
-import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.scheduler.Task;
 import org.powernukkitx.utils.Config;
 import org.powernukkitx.utils.ItemHelper;
@@ -47,7 +46,7 @@ public class GoldSystem {
             }
         };
         
-        BrlnsReb.getScheduler().scheduleDelayedTask(BrlnsReb.instance, spawnTask, delay);
+        BrlnsReb.getScheduler().scheduleDelayedTask(spawnTask, delay);
     }
 
     private void spawnGold() {
@@ -69,11 +68,6 @@ public class GoldSystem {
 
     private void spawnGoldAt(Position pos) {
         Item gold = Item.get(Item.GOLD_INGOT, 0, 1);
-
-        CompoundTag nbt = Entity.getDefaultNBT(pos);
-        nbt.putCompound("Item", ItemHelper.write(gold));
-        nbt.putBoolean("Mergeable", false);
-        nbt.putShort("Health", 5);
         
         int cx = pos.getChunkX();
         int cz = pos.getChunkZ();
@@ -82,10 +76,12 @@ public class GoldSystem {
             pos.getLevel().loadChunk(cx, cz);
         }
         
-        EntityItem entity = (EntityItem) Entity.createEntity(
-            Entity.ITEM, 
+        EntityItem entity = (EntityItem) Entity.createEntity(Entity.ITEM, 
             pos.getLevel().getChunk(cx, cz), 
-            nbt
+            Entity.getDefaultNBT(pos)
+                .putShort("Health", (short) 5)
+                .putCompound("Item", ItemHelper.write(gold))
+                .putBoolean("Mergeable", false)
         );
 
         if (entity != null) {

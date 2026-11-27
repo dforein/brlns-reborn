@@ -72,23 +72,23 @@ public class AuthSystem extends FormAbstract {
             }
 
             player.sendMessage(switch(outcome) {
-                case OK -> ChatMsgs.INFO_PFX + YamlUtil.getStr("auth.after-register", messages);
-                case INVALID_NAME -> ChatMsgs.ERROR_PFX + "You used an invalid name!";
-                case NAME_ALREADY_IN_USE -> ChatMsgs.ERROR_PFX + "Sorry, the name you want is already taken!";
+                case OK                     -> ChatMsgs.INFO_PFX + YamlUtil.getStr("auth.after-register", messages);
+                case INVALID_NAME           -> ChatMsgs.ERROR_PFX + "You used an invalid name!";
+                case NAME_ALREADY_IN_USE    -> ChatMsgs.ERROR_PFX + "Sorry, the name you want is already taken!";
                 case PLAYER_ALREADY_LOGGED_IN -> ChatMsgs.ERROR_PFX + "You are already authenticated (username: §e" + name + "§c)\n"
                                                 + ChatMsgs.INFO_PFX + "Type §e/logout §ato switch usernames";
-                case DB_ERROR -> ChatMsgs.ERROR_PFX + "Something wrong happened. Report this error to developers: auth_db_error";
-                default -> ChatMsgs.ERROR_PFX + "Report this error to developers: auth_switch_register";
+                case DB_ERROR               -> ChatMsgs.ERROR_PFX + "Something wrong happened. Report this error to developers: auth_db_error";
+                default                     -> ChatMsgs.ERROR_PFX + "Report this error to developers: auth_switch_register";
             });
 
             String path = "auth.register-outcome.";
             path += switch (outcome) {
-                case OK -> "ok.";
-                case INVALID_NAME -> "invalid-name.";
-                case NAME_ALREADY_IN_USE -> "name-already-in-use.";
-                case PLAYER_ALREADY_LOGGED_IN -> "player-already-logged-in.";
-                case DB_ERROR -> "db-error.";
-                default -> "error";
+                case OK                         -> "ok.";
+                case INVALID_NAME               -> "invalid-name.";
+                case NAME_ALREADY_IN_USE        -> "name-already-in-use.";
+                case PLAYER_ALREADY_LOGGED_IN   -> "player-already-logged-in.";
+                case DB_ERROR                   -> "db-error.";
+                default                         -> "error";
             };
 
             if (path.contains("error")) {
@@ -114,20 +114,20 @@ public class AuthSystem extends FormAbstract {
             else player.sendMessage(switch(outcome) {
                 case PLAYER_ALREADY_LOGGED_IN -> ChatMsgs.ERROR_PFX + "You are already authenticated (username: §e" + name + "§c)\n"
                                                 + ChatMsgs.INFO_PFX + "Type §e/logout §ato switch usernames";
-                case NAME_NOT_FOUND -> ChatMsgs.ERROR_PFX + "The name you typed does not exist!";
-                case WRONG_PASSWORD -> ChatMsgs.ERROR_PFX + "Wrong passoword!";
-                case DB_ERROR -> ChatMsgs.ERROR_PFX + "Something wrong happened. Report this error to developers: auth_db_error";
-                default -> ChatMsgs.ERROR_PFX + "Report this error to developers: auth_switch_login";
+                case NAME_NOT_FOUND         -> ChatMsgs.ERROR_PFX + "The name you typed does not exist!";
+                case WRONG_PASSWORD         -> ChatMsgs.ERROR_PFX + "Wrong passoword!";
+                case DB_ERROR               -> ChatMsgs.ERROR_PFX + "Something wrong happened. Report this error to developers: auth_db_error";
+                default                     -> ChatMsgs.ERROR_PFX + "Report this error to developers: auth_switch_login";
             });
 
             String path = "auth.login-outcome.";
             path += switch (outcome) {
-                case OK -> "ok.";
-                case PLAYER_ALREADY_LOGGED_IN -> "player-already-logged-in.";
-                case NAME_NOT_FOUND -> "name-not-found.";
-                case WRONG_PASSWORD -> "wrong-password.";
-                case DB_ERROR -> "db-error.";
-                default -> "error";
+                case OK                         -> "ok.";
+                case PLAYER_ALREADY_LOGGED_IN   -> "player-already-logged-in.";
+                case NAME_NOT_FOUND             -> "name-not-found.";
+                case WRONG_PASSWORD             -> "wrong-password.";
+                case DB_ERROR                   -> "db-error.";
+                default                         -> "error";
             };
 
             if (path.contains("error")) {

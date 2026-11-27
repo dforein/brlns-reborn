@@ -41,7 +41,6 @@ public class MMListenerAccess extends ListenerAccess {
         damageMultiplier = (float) this.game.getConfig().getDouble("game.murderer-damage-multiplier");
     }
 
-    //items
 
     public void onItemUse(CustomPlayer player, Item item) {
         switch (item.getId()) {
@@ -53,14 +52,14 @@ public class MMListenerAccess extends ListenerAccess {
 
             //murderer
             case Item.IRON_SWORD -> game.throwSword(player);
-            case Item.BLAZE_ROD -> game.useFlash(player);
+            case Item.BLAZE_ROD  -> game.useFlash(player);
 
             //innocent
             case Item.YELLOW_DYE -> game.newSheriff(player, true);
             
             //spectator
-            case Item.COMPASS -> game.getSpectatorForm().openSpectateForm(player);
-            case Item.CLOCK -> game.getSpectatorForm().openActionsForm(player);
+            case Item.COMPASS    -> game.getSpectatorForm().openSpectateForm(player);
+            case Item.CLOCK      -> game.getSpectatorForm().openActionsForm(player);
         }
     }
 
@@ -94,8 +93,7 @@ public class MMListenerAccess extends ListenerAccess {
     }
 
 
-    //projectile
-
+    @Override
     public void onProjectileHit(CustomPlayer player, ProjectileHitEvent event) {
         if (!game.isInGame()) return;
         if (!(event.getEntity() instanceof ThrownSwordEntity thrownSword)) return;
@@ -103,9 +101,6 @@ public class MMListenerAccess extends ListenerAccess {
 
         game.getMatch().onDeath(player, (CustomPlayer) thrownSword.shootingEntity);
     }
-
-
-    //chat
 
     public boolean onChat(CustomPlayer player, PlayerChatEvent event) {
         if (!game.isInGame()) return true;

@@ -189,15 +189,15 @@ public class FriendsManager {
     public static void sendRequestMessages(Outcome outcome, CustomPlayer sender, String receiverName) {
         sender.sendMessage(
             switch (outcome) {
-                case OK -> ChatMsgs.SUCCESS_PFX + "Friend request sent to §e" + receiverName;
+                case OK                     -> ChatMsgs.SUCCESS_PFX + "Friend request sent to §e" + receiverName;
                 //ps: here ADDED_FRIEND isn't OK, it's an extraordinary outcome; while in /friend accept it's normal so it's OK
-                case ADDED_FRIEND -> ChatMsgs.SUCCESS_PFX + "§e" + receiverName + "§a added to your friend list";
-                case NAME_NOT_FOUND -> ChatMsgs.ERROR_PFX + "Does not exist such a player named " + receiverName;
-                case CANNOT_FRIEND_SELF -> ChatMsgs.ERROR_PFX + "You cannot send a request to yourself!";
-                case ALREADY_FRIENDS -> ChatMsgs.ERROR_PFX + receiverName + " is already your friend!";
-                case REQUEST_ALREADY_SENT -> ChatMsgs.ERROR_PFX + "You have already sent a request to " + receiverName;
-                case REQUESTS_DISABLED -> ChatMsgs.ERROR_PFX + "Sorry, requests are not enabled for " + receiverName;
-                default -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_add_error";
+                case ADDED_FRIEND           -> ChatMsgs.SUCCESS_PFX + "§e" + receiverName + "§a added to your friend list";
+                case NAME_NOT_FOUND         -> ChatMsgs.ERROR_PFX + "Does not exist such a player named " + receiverName;
+                case CANNOT_FRIEND_SELF     -> ChatMsgs.ERROR_PFX + "You cannot send a request to yourself!";
+                case ALREADY_FRIENDS        -> ChatMsgs.ERROR_PFX + receiverName + " is already your friend!";
+                case REQUEST_ALREADY_SENT   -> ChatMsgs.ERROR_PFX + "You have already sent a request to " + receiverName;
+                case REQUESTS_DISABLED      -> ChatMsgs.ERROR_PFX + "Sorry, requests are not enabled for " + receiverName;
+                default                     -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_add_error";
             }
         );
 
@@ -261,10 +261,10 @@ public class FriendsManager {
     public static void sendAcceptRequestMessages(Outcome outcome, CustomPlayer requestReceiver, String requestSenderName) {
         requestReceiver.sendMessage(
             switch (outcome) {
-                case OK -> ChatMsgs.SUCCESS_PFX + "§e" + requestSenderName + "§a added to your friend list";
-                case REQUEST_NOT_FOUND -> ChatMsgs.ERROR_PFX + "Request not found from " + requestSenderName;
-                case DB_ERROR -> ChatMsgs.ERROR_PFX + "Report this error to developers: DB_ERROR";
-                default -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_accept_error";
+                case OK                 -> ChatMsgs.SUCCESS_PFX + "§e" + requestSenderName + "§a added to your friend list";
+                case REQUEST_NOT_FOUND  -> ChatMsgs.ERROR_PFX + "Request not found from " + requestSenderName;
+                case DB_ERROR           -> ChatMsgs.ERROR_PFX + "Report this error to developers: DB_ERROR";
+                default                 -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_accept_error";
             }
         );
 
@@ -300,10 +300,10 @@ public class FriendsManager {
     public static void sendDenyRequestMessages(Outcome outcome, CustomPlayer requestReceiver, String requestSenderName) {
         requestReceiver.sendMessage(
             switch (outcome) {
-                case OK -> ChatMsgs.SUCCESS_PFX + "Denied friend request from §e" + requestSenderName;
-                case REQUEST_NOT_FOUND -> ChatMsgs.ERROR_PFX + "Request not found from " + requestSenderName;
-                case DB_ERROR -> ChatMsgs.ERROR_PFX + "Report this error to developers: DB_ERROR";
-                default -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_deny_error";
+                case OK                 -> ChatMsgs.SUCCESS_PFX + "Denied friend request from §e" + requestSenderName;
+                case REQUEST_NOT_FOUND  -> ChatMsgs.ERROR_PFX + "Request not found from " + requestSenderName;
+                case DB_ERROR           -> ChatMsgs.ERROR_PFX + "Report this error to developers: DB_ERROR";
+                default                 -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_deny_error";
             }
         );
     }
@@ -341,10 +341,10 @@ public class FriendsManager {
     public static void sendRemoveFriendMessages(Outcome outcome, CustomPlayer player, String friendName) {
         player.sendMessage(
             switch (outcome) {
-                case OK -> ChatMsgs.SUCCESS_PFX + "§e" + friendName + "§a removed from your friend list";
-                case NOT_FRIENDS -> ChatMsgs.ERROR_PFX + friendName + " not found in your friend list!";
-                case DB_ERROR -> ChatMsgs.ERROR_PFX + "Report this error to developers: DB_ERROR";
-                default -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_remove_error";
+                case OK             -> ChatMsgs.SUCCESS_PFX + "§e" + friendName + "§a removed from your friend list";
+                case NOT_FRIENDS    -> ChatMsgs.ERROR_PFX + friendName + " not found in your friend list!";
+                case DB_ERROR       -> ChatMsgs.ERROR_PFX + "Report this error to developers: DB_ERROR";
+                default             -> ChatMsgs.ERROR_PFX + "Report this error to developers: friend_remove_error";
             }
         );
     }

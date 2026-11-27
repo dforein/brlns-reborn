@@ -27,6 +27,9 @@ import org.powernukkitx.scoreboard.data.DisplaySlot;
 
 public class PlayerUtils {
 
+    private static final Vector3 Y_ADDITION = new Vector3(0.0, 0.07, 0.0);
+    private static final Vector3 LOBBY_TP_MOTION = new Vector3(0.0, 0.5, 0.0);
+
     //change world
 
     public static PlayerStateType changeWorld(CustomPlayer p, Location loc, boolean lobby) {
@@ -41,12 +44,13 @@ public class PlayerUtils {
                 lobbyTeleport(p, loc);
             } else {
                 p.setMotion(Vector3.ZERO);
-                p.teleport(loc.add(0, 0.07, 0));    //adding y component to avoid falling through blocks (e.g. when tp on carpets)
+                p.teleport(loc.add(Y_ADDITION));    //adding y component to avoid falling through blocks (e.g. when tp on carpets)
+                BrlnsReb.getScheduler().scheduleDelayedTask(() -> checkPlayerAfterWorldChange(p, loc), 30);
             }
 
             p.getInventory().setHeldItemIndex(0);
 
-            BrlnsReb.getScheduler().scheduleDelayedTask(BrlnsReb.instance, () -> p.spawnToAll(), 20);
+            BrlnsReb.getScheduler().scheduleDelayedTask(p::spawnToAll, 20);
 
             updatePlayerList(oldLevel, p);
             updateOnlinePlayer(p, true);    //remove the name for players who aren't in the same level
@@ -59,12 +63,20 @@ public class PlayerUtils {
         }
     }
 
+    private static void checkPlayerAfterWorldChange(CustomPlayer p, Location loc) {
+        if (p.y < loc.y - 1.0) {
+            p.teleport(loc.add(Y_ADDITION));
+        }
+    }
+
 
     //lobby-specific
 
     public static void lobbyTeleport(CustomPlayer p, Location loc) {
         p.teleport(loc.add(0.0, 1.0, 0.0));
-        p.setMotion(new Vector3(0.0, 0.5, 0.0));
+        p.setMotion(LOBBY_TP_MOTION);
+
+        BrlnsReb.getScheduler().scheduleDelayedTask(() -> checkPlayerAfterWorldChange(p, loc), 40);
     }
 
     public static void setLobbyState(CustomPlayer p, PlayerStateType oldState, PlayerStateType newState) {

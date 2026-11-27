@@ -29,7 +29,7 @@ public class MainLobbyItemManager extends ItemManager {
         switch (item.getId()) {
             case Item.ORANGE_DYE -> GamesForm.openForm(player);
             case Item.PURPLE_DYE -> MenuForm.openForm(player);
-            case Item.BLAZE_ROD -> MagicStaff.doMagic(player);
+            case Item.BLAZE_ROD  -> MagicStaff.doMagic(player);
             case Item.SLIME_BALL -> player.minigameCurrent.onMatchJoin(player);
         }
     }

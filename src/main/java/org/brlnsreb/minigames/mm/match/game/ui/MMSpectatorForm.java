@@ -20,7 +20,7 @@ public class MMSpectatorForm extends SpectatorFormAbstract {
 
         return player.data.name 
             + switch (gameData.role) {
-                case SHERIFF -> " §8(§l§9SHERIFF§r§8)";
+                case SHERIFF  -> " §8(§l§9SHERIFF§r§8)";
                 case MURDERER -> " §8(§l§cMURDERER§r§8)";
                 case INNOCENT -> " §8(§l§aINNOCENT§r§8)";
             };
