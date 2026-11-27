@@ -31,6 +31,11 @@ public class BlockPlaceBreakListener implements Listener {
                     return;
                 }
 
+                if (map.max.y <= event.getBlock().y) {
+                    event.setCancelled();
+                    return;
+                }
+
                 if (player.interactMode == InteractMode.NO_BREAKING_BLOCKS) {
                     CustomPlayer.putPlacedBlock(event.getBlock());
                 }
