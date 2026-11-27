@@ -12,9 +12,12 @@ import org.brlnsreb.core.minigame.match.game.Game;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.PlayerUtils;
 import org.brlnsreb.mainhub.MainHub;
+import org.brlnsreb.utils.config.Configs;
+import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.messages.ChatMsgs;
 import org.powernukkitx.form.window.SimpleForm;
 import org.powernukkitx.scheduler.TaskHandler;
+import org.powernukkitx.utils.Config;
 
 public abstract class SpectatorFormAbstract extends FormAbstract {
 
@@ -71,6 +74,7 @@ public abstract class SpectatorFormAbstract extends FormAbstract {
         }
 
         spectatePendingPlayerLists.put(spectator.getUUID(), playerIds);
+        form.send(spectator);
         form.onSubmit((p, response) -> handleSpectateResponse(spectator, response.buttonId()));
     }
 
@@ -78,6 +82,7 @@ public abstract class SpectatorFormAbstract extends FormAbstract {
 
     private void handleSpectateResponse(CustomPlayer spectator, int buttonId) {
         Game game = getGame();
+        Config messages = Configs.getGlobalMessages();
         
         List<UUID> playerIds = spectatePendingPlayerLists.remove(spectator.getUUID());
         CustomPlayer target = PlayerUtils.getPlayer(playerIds.get(
@@ -87,17 +92,15 @@ public abstract class SpectatorFormAbstract extends FormAbstract {
         ));
         
         if (target == null || !game.getPlayers().contains(target)) {
-            game.getMsgUtil().sendPresetMessagePrefix(spectator, "player-not-available");
+            String msg = YamlUtil.getStr("match.game.spectator.player-not-available", messages);
+            game.getMsgUtil().sendMessagePrefix(spectator, msg);
             return;
         }
 
         spectator.teleport(target.getLocation());
 
-        game.getMsgUtil().sendPresetMessagePrefix(
-            spectator,
-            "teleported-to", 
-            new String[] { target.data.name }
-        );
+        String msg = YamlUtil.getStr("match.game.spectator.teleported-to", messages);
+        game.getMsgUtil().sendMessagePrefix(spectator, msg, new String[] { target.data.name });
 
         TaskHandler oldHandler = spectateHandlers.remove(spectator.getUUID());
         if (oldHandler != null) oldHandler.cancel();

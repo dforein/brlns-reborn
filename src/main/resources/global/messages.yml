@@ -25,6 +25,9 @@ match:
     timer-shortened: '&aTimer shortened to %d seconds'
   game:
     map-credits: '&eMap created by &d%s'
+    spectator:
+      teleported-to: '&aTeleported to &e%s''s &alocation'
+      player-not-available: '&cPlayer is no longer available!'
   death-lobby:
     title: '&cYOU ARE DEAD'
     subtitle: '&6Oh no... too bad'
