@@ -33,7 +33,6 @@ import org.brlnsreb.utils.level.TimeOfDay;
 import org.brlnsreb.utils.level.Weather;
 import org.powernukkitx.Player;
 import org.powernukkitx.entity.Entity;
-import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.level.Position;
 import org.powernukkitx.level.Sound;
@@ -306,13 +305,13 @@ public class MMGame extends GameExpand implements GameTeam {
     
     //death
 
-    public boolean onDeath(EntityDamageEvent event, CustomPlayer victim, CustomPlayer killer) {
+    public boolean onDeath(CustomPlayer victim, CustomPlayer killer) {
         gameDataMap.get(victim).incrementStat(StatType.DEATHS);
         gameDataMap.get(victim).incrementStat(StatType.LOSSES);
         return true;
     }
 
-    public void afterDeath(EntityDamageEvent event, Location deathLoc, CustomPlayer victim, CustomPlayer killer) {
+    public void afterDeath(Location deathLoc, CustomPlayer victim, CustomPlayer killer) {
         death.onDeath(victim, deathLoc);
 
         if (!this.isInGame()) return;

@@ -17,7 +17,7 @@ public class MMPlayerGameData extends PlayerGameData {
         public final String yamlName;
         
         private MMEvent() {
-            this.yamlName = this.toString().replace("_", "-");
+            this.yamlName = this.toString().toLowerCase().replace("_", "-");
         }
     };
 
@@ -49,20 +49,24 @@ public class MMPlayerGameData extends PlayerGameData {
         }
     }
 
-    public static int getExpPrize(MMEvent eventType) {
+    public static Integer getExpPrize(MMEvent eventType) {
         return expPrizes.get(eventType);
     }
 
-    public static int getCoinsPrize(MMEvent eventType) {
+    public static Integer getCoinsPrize(MMEvent eventType) {
         return coinsPrizes.get(eventType);
     }
 
     public void addExp(MMEvent eventType) {
-        addExp(expPrizes.get(eventType));
+        Integer exp = expPrizes.get(eventType);
+        if (exp == null) return;
+        addExp(exp);
     }
 
     public void addCoins(MMEvent eventType) {
-        addCoins(coinsPrizes.get(eventType));
+        Integer coins = coinsPrizes.get(eventType);
+        if (coins == null) return;
+        addCoins(coins);
     }
     
 }

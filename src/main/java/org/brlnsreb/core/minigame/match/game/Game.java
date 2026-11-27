@@ -224,6 +224,8 @@ public abstract class Game {
     //ingame
 
     protected void onGameStart() {
+        if (isEnding()) return;
+        
         state.current = MatchStateType.IN_GAME;
         for (CustomPlayer p : players) setGameNameTag(p);
         startGame();

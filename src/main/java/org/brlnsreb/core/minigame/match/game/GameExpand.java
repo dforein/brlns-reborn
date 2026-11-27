@@ -14,7 +14,6 @@ import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.level.TimeOfDay;
 import org.brlnsreb.utils.level.Weather;
 import org.powernukkitx.Server;
-import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.item.Item;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.utils.Config;
@@ -51,8 +50,8 @@ public abstract class GameExpand extends Game {
         godlikeSeriesPerKillExp     = globalConfig.getInt(PATH + "exp.godlike-series-per-kill");
     }
 
-    public abstract boolean onDeath(EntityDamageEvent event, CustomPlayer victim, CustomPlayer killer);   //return true = tp to end lobby
-    public abstract void afterDeath(EntityDamageEvent event, Location deathLoc, CustomPlayer victim, CustomPlayer killer);
+    public abstract boolean onDeath(CustomPlayer victim, CustomPlayer killer);   //return true = tp to end lobby
+    public abstract void afterDeath(Location deathLoc, CustomPlayer victim, CustomPlayer killer);
 
     protected void dropItemsOnDeath(CustomPlayer victim, Location deathLoc) {
         for (Item item : victim.getDrops(Item.AIR)) {
@@ -100,11 +99,12 @@ public abstract class GameExpand extends Game {
         }
     }
 
-    protected void checkAndIncreaseKillingSeries(CustomPlayer killer) {
+    protected void checkAndIncreaseKillingSeries(CustomPlayer killer, CustomPlayer victim) {
+        if (killer == null || killer == victim) return;
         UUID uuid = killer.getUUID();
 
         if (Cooldowns.check(uuid, KILLING_SERIES_KEY)) {
-            Integer kills = killsInSeries.get(uuid) + 1;
+            Integer kills = killsInSeries.getOrDefault(uuid, 0) + 1;
             killsInSeries.put(uuid, kills);
 
             int exp = (kills < 10)

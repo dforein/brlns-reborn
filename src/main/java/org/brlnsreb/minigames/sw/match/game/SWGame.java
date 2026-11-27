@@ -119,10 +119,14 @@ public class SWGame extends GameExpand {
 
     //pregame
 
-    protected void prepareGame(int secondsCountdown) {  //TODO
+    protected void prepareGame(int secondsCountdown) {
         msgUtil.broadcastPresetPrefix(players, 
             "pregame-invicibility", new Integer[] { secondsCountdown }
         );
+
+        if (config.getBoolean("game.check-players-at-game-start")) {
+            scheduler.scheduleDelayedTask(this::checkWinConditions, 20);
+        }
     }
 
     protected boolean showStartingMessage() { return false; }
@@ -164,15 +168,13 @@ public class SWGame extends GameExpand {
         scheduler.scheduleRepeatingTask(updateUiTask, config.getInt("game.ui-update-ticks"));
 
         //player check at game start
-        if (config.getBoolean("game.check-players-at-game-start")) {
-            scheduler.scheduleDelayedTask(this::checkWinConditions, 20);
-        }
+        checkWinConditions();
     }
     
     
     //death
 
-    public boolean onDeath(EntityDamageEvent event, CustomPlayer victim, CustomPlayer killer) {
+    public boolean onDeath(CustomPlayer victim, CustomPlayer killer) {
         dropItemsOnDeath(victim, victim);
 
         gameDataMap.get(victim).incrementStat(StatType.DEATHS);
@@ -184,9 +186,11 @@ public class SWGame extends GameExpand {
         return true;
     }
 
-    public void afterDeath(EntityDamageEvent event, Location deathLoc, CustomPlayer victim, CustomPlayer killer) {
+    public void afterDeath(Location deathLoc, CustomPlayer victim, CustomPlayer killer) {
         //send global death message
+        EntityDamageEvent event = victim.getLastDamageCause();
         boolean messageSent = false;
+
         switch (event.getCause()) {
             case ENTITY_ATTACK -> {
                 msgUtil.broadcastPresetPrefix(
@@ -253,7 +257,7 @@ public class SWGame extends GameExpand {
         }
 
         //handle time-dependent general kill series
-        checkAndIncreaseKillingSeries(killer);
+        checkAndIncreaseKillingSeries(killer, victim);
 
         //
         checkWinConditions();
@@ -306,7 +310,6 @@ public class SWGame extends GameExpand {
     }
 
     private void onTimeOut() {
-        //TODO
         onGameEnding();
     }
 

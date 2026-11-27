@@ -21,7 +21,6 @@ import org.brlnsreb.utils.messages.ChatMsgs;
 import org.brlnsreb.utils.messages.Messages;
 import org.brlnsreb.utils.messages.ChatMsgs.Alignment;
 import org.brlnsreb.core.minigame.match.Match;
-import org.brlnsreb.core.minigame.match.MatchExpand;
 import org.powernukkitx.Player;
 import org.powernukkitx.Server;
 import org.powernukkitx.block.Block;
@@ -297,36 +296,7 @@ public class CustomPlayer extends Player {
             }
         }
 
-        //health check
-        if (source.getFinalDamage() < getHealthCurrent() - 1.0F) {
-            //OK!
-            return super.attack(source);
-        }
-
-        switch (state) {
-            case PLAYING -> {
-                if (matchCurrent instanceof MatchExpand matchExpand) {
-                    //not ok, player death
-                    this.setHealthCurrent(this.getHealthMax());
-                    source.setDamage(1);
-                    super.attack(source);               //to show the damage animation
-                    this.setHealthCurrent(this.getHealthMax());
-                    matchExpand.onDeath(source, this, damager);
-                }
-            }
-
-            case LOBBY, WAITING_LOBBY, DEATH_LOBBY -> {
-                //go back to lobby spawn (in case of void)
-                Lobby lobby = this.lobbyCurrent.get();
-                if (lobby != null) {
-                    lobby.teleportToSpawn(this);
-                }
-            }
-
-            default -> {}
-        }
-
-        return true;
+        return super.attack(source);
     }
 
 }

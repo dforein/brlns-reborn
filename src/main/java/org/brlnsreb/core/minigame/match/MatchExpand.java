@@ -7,7 +7,6 @@ import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.data.StatType;
 import org.brlnsreb.utils.level.TimeOfDay;
 import org.brlnsreb.utils.level.Weather;
-import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.level.Location;
 
 public abstract class MatchExpand extends Match {
@@ -24,21 +23,17 @@ public abstract class MatchExpand extends Match {
         super.loadGame(mapId, time, weather);
     }
 
-    public boolean onDeath(CustomPlayer victim, CustomPlayer killer) { 
-        return onDeath(null, victim, killer); 
-    }
-    
-    public boolean onDeath(EntityDamageEvent event, CustomPlayer victim, CustomPlayer killer) {
+    public boolean onDeath(CustomPlayer victim, CustomPlayer killer) {
         if (game.isEnding()) return false;
         Location deathLoc = victim.getLocation();
 
-        if (getGame().onDeath(event, victim, killer)) {
+        if (getGame().onDeath(victim, killer)) {
             players.remove(victim);
             deathLobby.onJoin(victim);
             game.getGameData(victim).incrementStat(StatType.MATCHES_PLAYED);
             game.prepareAndSaveData(victim, true);
 
-            getGame().afterDeath(event, deathLoc, victim, killer);
+            getGame().afterDeath(deathLoc, victim, killer);
             game.removeGameData(victim);
             
             return true;

@@ -17,7 +17,7 @@ public class SWPlayerGameData extends PlayerGameData {
         public final String yamlName;
         
         private SWEvent() {
-            this.yamlName = this.toString().replace("_", "-");
+            this.yamlName = this.toString().toLowerCase().replace("_", "-");
         }
     }
 
