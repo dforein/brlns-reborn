@@ -114,6 +114,7 @@ public abstract class Match {
                     if (remove) players.remove(player);
                     game.prepareAndSaveData(player, false);
                     game.onLeave(player);
+                    game.removeGameData(player);
                 } else if (player.isGameSpectator()) {
                     if (remove) spectators.remove(player);
                 }
@@ -214,11 +215,14 @@ public abstract class Match {
 
     //listener access
 
-    public void onItemUse(CustomPlayer player, Item item) {
+    public boolean onSpecialItemUse(CustomPlayer player, Item item) {
         switch (state.current) {
-            case WAITING_LOBBY, LOBBY_COUNTDOWN -> waitingLobby.onItemUse(player, item);
-            case PREGAME_COUNTDOWN, IN_GAME, ENDING -> game.getListenerAccess().onItemUse(player, item);
+            case WAITING_LOBBY, LOBBY_COUNTDOWN:
+                return waitingLobby.onSpecialItemUse(player, item);
+            case PREGAME_COUNTDOWN, IN_GAME, ENDING:
+                return game.getListenerAccess().onSpecialItemUse(player, item);
         }
+        return false;
     }
 
     public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) {

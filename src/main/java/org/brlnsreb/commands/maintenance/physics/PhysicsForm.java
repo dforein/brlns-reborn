@@ -18,7 +18,7 @@ public class PhysicsForm extends FormAbstract {
     );
 
     public static void openForm(Player player) {
-        if (!checkCooldown(player)) return;
+        if (checkCooldown(player)) return;
 
         CustomForm form = new CustomForm("Physics settings");
         List<String> levels = Server.getInstance().getLevels().values().stream()

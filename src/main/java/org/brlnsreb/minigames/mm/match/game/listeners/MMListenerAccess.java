@@ -6,7 +6,10 @@ import org.brlnsreb.minigames.mm.match.game.MMGame;
 import org.brlnsreb.minigames.mm.match.game.entities.ThrownSwordEntity;
 import org.brlnsreb.minigames.mm.match.game.gamedata.MMPlayerGameData;
 import org.brlnsreb.minigames.mm.match.game.gamedata.MMRole;
+import org.brlnsreb.utils.Cooldowns;
+import org.powernukkitx.block.BlockChest;
 import org.powernukkitx.entity.item.EntityItem;
+import org.powernukkitx.event.block.BlockBreakEvent;
 import org.powernukkitx.event.entity.EntityDamageByEntityEvent;
 import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.event.entity.ProjectileHitEvent;
@@ -41,8 +44,11 @@ public class MMListenerAccess extends ListenerAccess {
         damageMultiplier = (float) this.game.getConfig().getDouble("game.murderer-damage-multiplier");
     }
 
+    public boolean onSpecialItemUse(CustomPlayer player, Item item) {
+        if (Cooldowns.checkOrAdd(player, SPECIAL_ITEMS_COOLDOWN_KEY, SPECIAL_ITEMS_COOLDOWN_MS)) {
+            return false;
+        }
 
-    public void onItemUse(CustomPlayer player, Item item) {
         switch (item.getId()) {
             //sheriff
             case Item.GOLDEN_HOE -> {
@@ -60,8 +66,13 @@ public class MMListenerAccess extends ListenerAccess {
             //spectator
             case Item.COMPASS    -> game.getSpectatorForm().openSpectateForm(player);
             case Item.CLOCK      -> game.getSpectatorForm().openActionsForm(player);
+            default -> { return false; }
         }
+
+        return true;
     }
+
+    public boolean onChestOpening(CustomPlayer player, BlockChest chest) { return false; }
 
     public boolean onItemPickup(CustomPlayer player, EntityItem itemEntity) {
         if (!game.isInGame()) return false;
@@ -80,9 +91,6 @@ public class MMListenerAccess extends ListenerAccess {
     public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) { return true; }
     public boolean onItemDrop(CustomPlayer player, PlayerDropItemEvent event) { return false; }
 
-
-    //damage
-
     public void onPlayerDamage(CustomPlayer player, EntityDamageEvent event) {
         if (event instanceof EntityDamageByEntityEvent e) {
             MMPlayerGameData damagerGameData = game.getGameData(e.getDamager());
@@ -92,6 +100,9 @@ public class MMListenerAccess extends ListenerAccess {
         }
     }
 
+    public void onBlockBreak(CustomPlayer player, BlockBreakEvent event) {
+        event.setCancelled();
+    }
 
     @Override
     public void onProjectileHit(CustomPlayer player, ProjectileHitEvent event) {

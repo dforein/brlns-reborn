@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'org.brlnsreb'
-version = '2.0.1'
+version = '2.1.0'
 
 base {
     archivesName = 'brlnsreb'
@@ -42,14 +42,12 @@ repositories {
 }
 
 dependencies {
-    compileOnly('org.powernukkitx:server:nightly-SNAPSHOT') {
-        changing = true
-    }
+    compileOnly files('libs/powernukkitx.jar')
+    //compileOnly('org.powernukkitx:server:nightly-SNAPSHOT') { changing = true }
     compileOnly 'eu.okaeri:okaeri-configs-core:5.0.1'
 
-    annotationProcessor('org.powernukkitx:server:nightly-SNAPSHOT') {
-        changing = true
-    }
+    annotationProcessor files('libs/powernukkitx.jar')
+    //annotationProcessor('org.powernukkitx:server:nightly-SNAPSHOT') { changing = true }
 
     implementation 'org.mariadb.jdbc:mariadb-java-client:3.4.1'
     implementation 'com.zaxxer:HikariCP:7.1.0'

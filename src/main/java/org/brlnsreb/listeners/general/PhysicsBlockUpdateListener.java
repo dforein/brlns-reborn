@@ -14,6 +14,7 @@ import org.powernukkitx.block.BlockLiquid;
 import org.powernukkitx.block.BlockRedstoneWire;
 import org.powernukkitx.event.EventHandler;
 import org.powernukkitx.event.Listener;
+import org.powernukkitx.event.block.BlockGrowEvent;
 import org.powernukkitx.event.block.BlockUpdateEvent;
 import org.powernukkitx.level.Level;
 import org.powernukkitx.math.Vector3;
@@ -24,7 +25,7 @@ public class PhysicsBlockUpdateListener implements Listener {
 
     public PhysicsBlockUpdateListener() {
         if (BrlnsReb.isUnderMaintenance()) {
-            BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(BrlnsReb.instance, 
+            BrlnsReb.getScheduler().scheduleDelayedRepeatingTask(
                 this::checkPendingBlocks, 20, 20
             );
         }
@@ -74,6 +75,11 @@ public class PhysicsBlockUpdateListener implements Listener {
             if (!removed.isEmpty()) entry.getValue().removeAll(removed);
             if (blockVects.isEmpty()) entryIterator.remove();
         }
+    }
+
+    @EventHandler
+    public void onBlockGrowth(BlockGrowEvent event) {
+        event.setCancelled();
     }
 
     @EventHandler

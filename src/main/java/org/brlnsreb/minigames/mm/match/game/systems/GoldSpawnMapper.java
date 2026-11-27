@@ -271,6 +271,9 @@ public class GoldSpawnMapper {
         } catch (IOException e) {
             BrlnsReb.logger.error("Failed to load map: " + mapId, e);
             return false;
+        } catch (NullPointerException e) {
+            BrlnsReb.logger.error("Failed to load map: " + mapId, e);
+            return false;
         }
     }
     

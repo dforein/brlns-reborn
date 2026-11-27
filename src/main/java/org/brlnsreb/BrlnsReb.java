@@ -22,6 +22,7 @@ import java.util.Map.Entry;
 import org.brlnsreb.commands.BrlnsCommand;
 import org.brlnsreb.commands.maintenance.ToggleSaveCommand;
 import org.brlnsreb.commands.maintenance.minigames.MMMapsCommand;
+import org.brlnsreb.commands.maintenance.minigames.SWMapsCommand;
 import org.brlnsreb.commands.maintenance.physics.PhysicsCommand;
 import org.brlnsreb.core.auth.AuthSystem;
 import org.brlnsreb.core.levels.LevelManager;
@@ -36,11 +37,12 @@ import org.brlnsreb.listeners.maintenance.MaintenanceJoinListener;
 import org.brlnsreb.mainhub.MainHub;
 import org.brlnsreb.minigames.mm.match.game.entities.DeadBodyEntity;
 import org.brlnsreb.minigames.mm.match.game.entities.ThrownSwordEntity;
+import org.brlnsreb.utils.Cooldowns;
 import org.brlnsreb.utils.config.Configs;
 
 @PluginMeta(
     name = "brlnsreb",
-    version = "2.0.1",
+    version = "2.1.0",
     api = {"3.0.6"},
     authors = {"brlnsreb"},
     description = "BrokenLens Reborn plugin"
@@ -67,7 +69,8 @@ public class BrlnsReb extends PluginBase {
     );
 
     private static List<Class<? extends Command>> ALL_LEVELS_MAINTENANCE_COMMANDS = List.of(
-        MMMapsCommand.class
+        MMMapsCommand.class,
+        SWMapsCommand.class
     );
 
     private static final List<Class<? extends Listener>> ALL_LEVELS_MAINTENANCE_LISTENERS = List.of(
@@ -118,6 +121,7 @@ public class BrlnsReb extends PluginBase {
         setSettings();
 
         LevelManager.init();
+        Cooldowns.init();
 
         if (underMaintenance) {
             server.getSettings().baseSettings().allowList(true);

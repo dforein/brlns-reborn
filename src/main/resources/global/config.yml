@@ -59,6 +59,17 @@ match:
         - Night
 
   game:
+    weapon-damage-factor: 0.4
+    kills:
+      valid-assist-seconds: 15
+      valid-killing-series-seconds: 15
+      exp:
+        assist: 8
+        killing-series-per-kill: 2
+        godlike-series-base: 30
+        godlike-series-per-kill: 3
+      coins:
+        assist: 8
     items:
       spectator:
         teleporter:

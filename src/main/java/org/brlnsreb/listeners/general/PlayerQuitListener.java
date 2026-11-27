@@ -6,6 +6,7 @@ import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.data.database.AccountsManager;
 import org.brlnsreb.core.player.data.database.FriendsManager;
 import org.brlnsreb.core.player.data.database.PlayerDataManager;
+import org.brlnsreb.utils.Cooldowns;
 import org.brlnsreb.utils.abstraction.ScoreboardAbstract;
 import org.powernukkitx.Player;
 import org.powernukkitx.event.EventHandler;
@@ -46,6 +47,7 @@ public class PlayerQuitListener implements Listener {
         }
         ScoreboardAbstract.remove(player);
         PlayerDataManager.onServerLeave(player);
+        Cooldowns.onServerLeave(player);
     }
     
 }

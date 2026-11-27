@@ -14,6 +14,12 @@ npcs:
     text2: '&d%d &eplaying'
     default-yaw: -90
     skin-file: main_hub/skins/mm.png
+  sw:
+    pos: 2383 38 2435
+    text1: '&l&aSky&eWars'
+    text2: '&d%d &eplaying'
+    default-yaw: -90
+    skin-file: main_hub/skins/sw.png
 holograms:
   frontal:
     pos: 2408 37 2431

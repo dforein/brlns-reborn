@@ -1,5 +1,8 @@
 package org.brlnsreb.core.player.data.database;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -9,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.data.PlayerData;
 import org.brlnsreb.utils.database.DBResults;
+import org.powernukkitx.network.process.auth.ClientChainData;
 
 public class PlayerDataManager {
     
@@ -18,6 +22,22 @@ public class PlayerDataManager {
     public static void init() {
         AccountsManager.init();
         FriendsManager.init();
+    }
+
+    public static UUID createHashedPlayerUuid(ClientChainData clientChainData) {
+        String rawId = clientChainData.getDeviceId() 
+                + "." + clientChainData.getClientRandomId()
+                + "." + clientChainData.getSelfSignedId().toString();
+
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(rawId.getBytes(StandardCharsets.UTF_8));
+
+            return UUID.nameUUIDFromBytes(hash);
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     public static CompletableFuture<Outcome> onServerJoin(CustomPlayer player) {

@@ -20,7 +20,7 @@ public abstract class VotingForm extends FormAbstract {
     }
 
     public void openForm(Player player) {
-        if (!checkCooldown(player)) return;
+        if (checkCooldown(player)) return;
         
         CustomForm form = new CustomForm("Game Poll");
         addElements(form, player);

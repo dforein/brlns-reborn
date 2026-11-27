@@ -1,5 +1,11 @@
 package org.brlnsreb.utils.messages;
 
+import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
+
+import org.brlnsreb.core.player.CustomPlayer;
+import org.powernukkitx.event.entity.EntityDamageEvent.DamageCause;
+
 public class ChatMsgs {
 
     public static final String BROKENLENS = "§l§eBroken§6Lens§r";
@@ -11,7 +17,7 @@ public class ChatMsgs {
     public static final String ERROR_PFX = "§l§cERROR§r §c";
     public static final String INFO_PFX = "§l§eINFO§r §a";
 
-    public static final String SPEC_PFX = "§l§fSPEC§r §7";
+    public static final String SPEC_PFX = " §l§fSPEC§r §7";
 
     public static final String BAR = "§3»§2▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬§3«";
 
@@ -71,6 +77,55 @@ public class ChatMsgs {
         }
 
         return strBuilder.toString();
+    }
+
+
+    private static final Map<String, String> DEATH_MESSAGES = Map.ofEntries(
+        Map.entry("attack.outOfWorld",        "%s fell out of the world."),
+        Map.entry("fell.accident.generic",    "%s fell from a high place."),
+        Map.entry("attack.fall",              "%s hit the ground too hard."),
+        Map.entry("attack.inWall",            "%s suffocated in a wall."),
+        Map.entry("attack.lava",              "%s tried to swim in lava."),
+        Map.entry("attack.lava.player",       "%s was knocked into lava by %s."),
+        Map.entry("attack.onFire",            "%s burned to death."),
+        Map.entry("attack.inFire",            "%s went up in flames."),
+        Map.entry("attack.drown",             "%s drowned."),
+        Map.entry("attack.explosion",         "%s blew up."),
+        Map.entry("attack.magic",             "%s was killed by magic."),
+        Map.entry("attack.lightningBolt",     "%s was struck by lightning."),
+        Map.entry("attack.starve",            "%s starved to death."),
+        Map.entry("attack.generic",           "%s died.")
+    );
+
+    public static String getDeathMessage(DamageCause cause, char victimColor, CustomPlayer victim, CustomPlayer killer) {
+        return getDeathMessage(cause, victimColor, 'c', victim, killer);
+    }
+
+    public static String getDeathMessage(DamageCause cause, char victimColor, char messageColor, CustomPlayer victim, CustomPlayer killer) {
+        String vColor = '§'+victimColor+"§r";
+        String mColor = "§"+messageColor;
+        String message = DEATH_MESSAGES.get(switch(cause) {
+            case VOID           -> "attack.outOfWorld";
+            case FALL           -> ThreadLocalRandom.current().nextBoolean() ? "fell.accident.generic" : "attack.fall";
+            case SUFFOCATION    -> "attack.inWall";
+            case LAVA           -> killer == null ? "attack.lava" : "attack.lava.player";
+            case FIRE_TICK      -> "attack.onFire";
+            case FIRE           -> "attack.inFire";
+            case DROWNING       -> "attack.drown";
+            case ENTITY_EXPLOSION, BLOCK_EXPLOSION -> "attack.explosion";
+            case MAGIC          -> "attack.magic";
+            case LIGHTNING      -> "attack.lightningBolt";
+            case HUNGER         -> "attack.starve";
+            default             -> "attack.generic";
+        });
+
+        if (cause == DamageCause.LAVA && killer != null) {
+            return message.formatted(
+                vColor + victim.data.name + mColor,
+                vColor + killer.data.name + mColor
+            );
+        }
+        return message.formatted(vColor + victim.data.name + mColor);
     }
 
 }

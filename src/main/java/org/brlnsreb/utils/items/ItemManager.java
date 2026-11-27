@@ -1,14 +1,30 @@
 package org.brlnsreb.utils.items;
 
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 import org.brlnsreb.utils.config.YamlUtil;
 import org.powernukkitx.Player;
+import org.powernukkitx.inventory.HumanInventory;
+import org.powernukkitx.inventory.fake.FakeInventory;
 import org.powernukkitx.item.Item;
 import org.powernukkitx.item.enchantment.Enchantment;
+import org.powernukkitx.math.Vector3;
 import org.powernukkitx.nbt.tag.CompoundTag;
 import org.powernukkitx.utils.Config;
 import org.powernukkitx.utils.TextFormat;
 
 public class ItemManager {
+
+    public static final String SPECIAL_ITEMS_COOLDOWN_KEY = "specialitems";
+    public static final long SPECIAL_ITEMS_COOLDOWN_MS = 50;
+    
+    public static final int INDEX_HELMET = HumanInventory.ARMORS_INDEX + 0;
+    public static final int INDEX_CHESTPLATE = HumanInventory.ARMORS_INDEX + 1;
+    public static final int INDEX_LEGGINGS = HumanInventory.ARMORS_INDEX + 2;
+    public static final int INDEX_BOOTS = HumanInventory.ARMORS_INDEX + 3;
+
+    protected static final Map<Integer, Map<Vector3, FakeInventory>> chestMap = new ConcurrentHashMap<>();
 
     protected Config config;
 
@@ -99,5 +115,41 @@ public class ItemManager {
         tag.putByte("Unbreakable", 1);
         item.setNbt(tag);
     }
+
+
+    /*//chests
+
+    public static FakeInventory getChestInventory(BlockChest chest) {
+        Map<Vector3, FakeInventory> chests = chestMap.get(chest.level.getId());
+        if (chests == null) return null;
+        return chests.get(chest.getVector3());
+    }
+
+    public static FakeInventory getOrCreateChestInventory(int levelId, Vector3 pos) {
+        Map<Vector3, FakeInventory> chests = chestMap.get(levelId);
+        if (chests == null) {
+            chests = new ConcurrentHashMap<>();
+            chestMap.put(levelId, chests);
+        }
+
+        FakeInventory inventory = chests.get(pos);
+        if (inventory == null) {
+            inventory = new FakeInventory(FakeInventoryType.CHEST);
+            inventory.setTitle("BrokenLens Chest");
+            chests.put(pos, inventory);
+        }
+
+        return inventory;
+    }
+
+    public static void onChestBreak(BlockChest chest) {
+        Map<Vector3, FakeInventory> chests = chestMap.get(chest.level.getId());
+        if (chests == null) return;
+        chests.remove(chest.getVector3());
+    }
+
+    public static void onLevelUnload(Level level) {
+        chestMap.remove(level.getId());
+    }*/ //CHEST2
     
 }

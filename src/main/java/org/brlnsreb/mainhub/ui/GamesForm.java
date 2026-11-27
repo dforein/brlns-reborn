@@ -13,7 +13,7 @@ import org.powernukkitx.utils.Config;
 public class GamesForm extends FormAbstract {
 
     public static void openForm(CustomPlayer player) {
-        if (!checkCooldown(player)) return;
+        if (checkCooldown(player)) return;
 
         Config globalConfig = Configs.getGlobalConfig();
 

@@ -18,8 +18,13 @@ public abstract class GameMapLevel extends MapLevel {
     public final String displayName;
     public final Vector3 min;
     public final Vector3 max;
+    public final int minChunkX;
+    public final int minChunkZ;
+    public final int maxChunkX;
+    public final int maxChunkZ;
     
     private boolean nightVision;
+    private boolean borderChunksVisible = false;
 
     public GameMapLevel(Minigame minigame, String mapId, TimeOfDay time, Weather weather) {
         super(
@@ -38,6 +43,11 @@ public abstract class GameMapLevel extends MapLevel {
         this.min = YamlUtil.parseVector3(YamlUtil.getStr(this.configPath + "min", this.mapSettings));
         this.max = YamlUtil.parseVector3(YamlUtil.getStr(this.configPath + "max", this.mapSettings));
 
+        this.minChunkX = this.min.getFloorX() >> 4;
+        this.minChunkZ = this.min.getFloorZ() >> 4;
+        this.maxChunkX = this.max.getFloorX() >> 4;
+        this.maxChunkZ = this.max.getFloorZ() >> 4;
+
         this.nightVision = this.mapSettings.getBoolean(this.configPath + "night-vision");
     }
 
@@ -52,11 +62,11 @@ public abstract class GameMapLevel extends MapLevel {
     }
 
     protected Level loadLevel(boolean copyworld) {
-        Level level = LevelManager.loadLevel(YamlUtil.getStr(configPath + "world", mapSettings), config);
+        Level level = LevelManager.loadLevel(this, YamlUtil.getStr(configPath + "world", mapSettings), config);
 
         if (level == null) {
             configPath = "maps." + YamlUtil.getStr("default-map", mapSettings) + ".";
-            level = LevelManager.loadLevel(YamlUtil.getStr(configPath + "world", mapSettings), config);
+            level = LevelManager.loadLevel(this, YamlUtil.getStr(configPath + "world", mapSettings), config);
             if (level == null) {
                 BrlnsReb.logger.error("§cNo default map found in "+mgt.nameTag+".yml, add one in maintenance+loadAllLevels mode with /"+mgt.nameTag);
             }
@@ -68,5 +78,8 @@ public abstract class GameMapLevel extends MapLevel {
     public boolean arePhysicsEnabled() {
         return config.getBoolean("settings.physics-enabled");
     }
+
+    public void setBorderChunksVisibility(boolean value) { borderChunksVisible = value; }
+    public boolean areBorderChunksVisible() { return borderChunksVisible; }
     
 }

@@ -6,7 +6,7 @@ import java.util.UUID;
 import org.brlnsreb.commands.maintenance.minigames.MMMapsSystem;
 import org.brlnsreb.commands.maintenance.minigames.abstraction.MapsSystem;
 import org.brlnsreb.minigames.mm.match.game.systems.GoldSpawnMapper.Operation;
-import org.brlnsreb.utils.Cooldown;
+import org.brlnsreb.utils.Cooldowns;
 import org.brlnsreb.utils.messages.ChatMsgs;
 import org.powernukkitx.Player;
 import org.powernukkitx.event.EventHandler;
@@ -18,7 +18,7 @@ import org.powernukkitx.nbt.tag.CompoundTag;
 
 public class MaintenanceInteractListener implements Listener {
 
-    private static final Cooldown cooldown = Cooldown.milliseconds(400);
+    private static final long COOLDOWN_MS = 400;
     
     @EventHandler
     public void onItemInteract(PlayerInteractEvent event) {
@@ -27,7 +27,7 @@ public class MaintenanceInteractListener implements Listener {
 
         Player p = event.getPlayer();
         UUID uuid = p.getUUID();
-        if (!cooldown.checkOrAdd(uuid)) return;
+        if (Cooldowns.checkOrAdd(uuid, COOLDOWN_MS)) return;
 
         String itemName = item.getDisplayName();
         CompoundTag nbt = item.getNbt();
@@ -74,7 +74,7 @@ public class MaintenanceInteractListener implements Listener {
                 if (!itemName.contains("Teleport")) return;
                 ArrayList<Vector3> spawns = MapsSystem.spawnsMap.get(uuid);
                 if (!spawns.isEmpty()) {
-                    p.teleport(spawns.getLast());
+                    p.teleport(spawns.getLast().add(0.5, 0.0, 0.5));
                     p.sendMessage("§eTeleported to spawn "+spawns.size());
                 } else { 
                     p.sendMessage("§cNo spawns saved");

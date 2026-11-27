@@ -33,4 +33,8 @@ public class Configs {
         }
     }
 
+    public static void checkVersionAndUpdate() {
+
+    }
+
 }

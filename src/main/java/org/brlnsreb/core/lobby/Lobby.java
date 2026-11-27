@@ -52,6 +52,12 @@ public abstract class Lobby {
         this.messages = getMessages();
 
         this.map = new LobbyLevel(this, match != null);
+
+        int cx = map.spawn.getChunkX();
+        int cz = map.spawn.getChunkZ();
+        if (!map.level.isChunkLoaded(cx, cz)) {
+            map.level.loadChunk(cx, cz);
+        }
     }
 
 

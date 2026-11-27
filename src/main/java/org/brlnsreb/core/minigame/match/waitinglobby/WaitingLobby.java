@@ -333,7 +333,7 @@ public abstract class WaitingLobby extends Lobby {
 
     //listeners access
 
-    public abstract void onItemUse(CustomPlayer player, Item item);
+    public abstract boolean onSpecialItemUse(CustomPlayer player, Item item);
     public abstract boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event);
 
 

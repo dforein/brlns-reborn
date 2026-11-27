@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 
 import javax.imageio.ImageIO;
@@ -46,6 +47,9 @@ public class NPCEntity extends EntityHuman implements CustomEntity {
     private double lerpSpeed = 0.25;
 
     private Consumer<CustomPlayer> task = null;
+    private Consumer<CustomPlayer> taskDuplicate = null;
+    private AtomicInteger taskBlockingNumber = new AtomicInteger(0);
+
     private HologramEntity text1 = null;
     private HologramEntity text2 = null;
     private double verticalOffset1 = 0.6;
@@ -191,9 +195,14 @@ public class NPCEntity extends EntityHuman implements CustomEntity {
     }
 
     public void tempBlockTask(int ticks) {
-        Consumer<CustomPlayer> taskTemp = task;
         task = player -> {};
-        BrlnsReb.getScheduler().scheduleDelayedTask(BrlnsReb.instance, () -> this.setTask(taskTemp), ticks);
+        taskBlockingNumber.incrementAndGet();
+        BrlnsReb.getScheduler().scheduleDelayedTask(() -> {
+                if (taskBlockingNumber.decrementAndGet() == 0) {
+                    this.setTask(taskDuplicate);
+                }
+            }, ticks
+        );
     }
 
     public void setSkin(File skinFile) {
@@ -284,6 +293,7 @@ public class NPCEntity extends EntityHuman implements CustomEntity {
 
     public void setTask(Consumer<CustomPlayer> task) {
         this.task = task;
+        this.taskDuplicate = task;
     }
 
     public HologramEntity getText1() {

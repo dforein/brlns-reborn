@@ -1,6 +1,6 @@
 name: brlnsreb
 main: org.brlnsreb.BrlnsReb
-version: "${version}"
+version: "2.1.0"
 api: "3.0.6"
 author: brlnsreb
 description: BrokenLens Reborn plugin

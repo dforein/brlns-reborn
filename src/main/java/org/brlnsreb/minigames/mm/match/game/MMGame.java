@@ -2,7 +2,6 @@ package org.brlnsreb.minigames.mm.match.game;
 
 import java.util.*;
 
-import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.maps.GameMapLevel;
 import org.brlnsreb.core.maps.RandomSpawnsMap;
 import org.brlnsreb.core.minigame.match.MatchExpand;
@@ -34,7 +33,7 @@ import org.brlnsreb.utils.level.TimeOfDay;
 import org.brlnsreb.utils.level.Weather;
 import org.powernukkitx.Player;
 import org.powernukkitx.entity.Entity;
-import org.powernukkitx.event.entity.EntityDamageEvent.DamageCause;
+import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.level.Position;
 import org.powernukkitx.level.Sound;
@@ -87,12 +86,13 @@ public class MMGame extends GameExpand implements GameTeam {
         this.firstKill = true;
         friendlyFireDeath = config.getBoolean("game.items.hoe.friendly-fire-death");
 
-        MMPlayerGameData.setExpPrizes(config);
-        MMPlayerGameData.setCoinsPrizes(config);
+        MMPlayerGameData.retrieveConfigData(config);
     }
 
     protected GameMapLevel prepareMap(String mapId, TimeOfDay time, Weather weather) {
-        return new RandomSpawnsMap(minigame, mapId, time, weather);
+        RandomSpawnsMap map = new RandomSpawnsMap(minigame, mapId, time, weather);
+        map.setBorderChunksVisibility(true);
+        return map;
     }
 
     protected ListenerAccess createListenerAccess() {
@@ -117,7 +117,7 @@ public class MMGame extends GameExpand implements GameTeam {
     }
 
     protected void setPregameNameTag(CustomPlayer player) {
-        player.ingameChatNameTag = player.grayNameTag;
+        player.ingameChatNameTag = (player.data.getFloorLevel() < 1000 ? " " : "") + player.grayNameTag;
     }
 
     public void onJoinPrepareSpectator(CustomPlayer player) {
@@ -166,7 +166,7 @@ public class MMGame extends GameExpand implements GameTeam {
 
     //pregame
 
-    protected void prepareGame() {
+    protected void prepareGame(int secondsCountdown) {
         for (CustomPlayer p : players) {
             bossBar.updateExp(p, gameDataMap.get(p));
         }
@@ -195,6 +195,8 @@ public class MMGame extends GameExpand implements GameTeam {
         };
         scheduler.scheduleRepeatingTask(checkPosTask, 10);
     }
+
+    protected boolean showStartingMessage() { return true; }
 
     protected void updatePregameScoreboards(String formattedTime) {
         scoreboard.updatePregame(players, formattedTime);
@@ -304,13 +306,13 @@ public class MMGame extends GameExpand implements GameTeam {
     
     //death
 
-    public boolean onDeath(DamageCause cause, CustomPlayer victim, CustomPlayer killer) {
+    public boolean onDeath(EntityDamageEvent event, CustomPlayer victim, CustomPlayer killer) {
         gameDataMap.get(victim).incrementStat(StatType.DEATHS);
         gameDataMap.get(victim).incrementStat(StatType.LOSSES);
         return true;
     }
 
-    public void afterDeath(DamageCause cause, Location deathLoc, CustomPlayer victim, CustomPlayer killer) {
+    public void afterDeath(EntityDamageEvent event, Location deathLoc, CustomPlayer victim, CustomPlayer killer) {
         death.onDeath(victim, deathLoc);
 
         if (!this.isInGame()) return;
@@ -567,7 +569,8 @@ public class MMGame extends GameExpand implements GameTeam {
     public boolean isMurdererAlive() { return murderer != null; }
     public boolean isSheriffAlive() { return sheriff != null; }
 
-    public MMPlayerGameData getGameData(CustomPlayer player) { return gameDataMap.get(player); }
+    public void removeGameData(Player player) { gameDataMap.remove(player); }
+    public MMPlayerGameData getGameData(Player player) { return gameDataMap.get(player); }
     public MMPlayerGameData getGameData(Entity player) { return gameDataMap.get(player); }
     public RandomSpawnsMap getMap() { return (RandomSpawnsMap) map; }
     public MMSpectatorForm getSpectatorForm() { return spectatorForm; }

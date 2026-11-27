@@ -135,11 +135,13 @@ public abstract class Minigame {
         busyMatchNumbers.clear(match.getNumber());
         matches.remove(match);
         if (pendingMatches.remove(match) && !global) {
-            lobby.updateJoinNpcSubtitle();
-            BrlnsReb.getScheduler().scheduleDelayedTask(BrlnsReb.instance, () -> { 
-                createNewPendingMatch();
+            if (matches.isEmpty()) {
+                lobby.joinNpc.tempBlockTask(21);
+            } else {
                 lobby.updateJoinNpcSubtitle();
-            }, 20);
+            }
+
+            BrlnsReb.getScheduler().scheduleDelayedTask(this::createNewPendingMatch, 20);
         }
     }
 

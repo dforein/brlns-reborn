@@ -128,6 +128,7 @@ public class PlayerUtils {
 
         p.removeAllEffects();
 
+        p.setHealthMax(20);
         p.setHealthCurrent(p.getHealthMax());
 
         PlayerFood fd = p.getFoodData();
@@ -141,6 +142,10 @@ public class PlayerUtils {
         Attribute attribute = p.getAttributes().computeIfAbsent(Attribute.FOOD, Attribute::getAttribute);
         attribute.setValue(food);
         p.syncAttribute(attribute);
+    }
+
+    public static void scheduleFoodReset(CustomPlayer p) {
+        BrlnsReb.getScheduler().scheduleTask(() -> PlayerUtils.sendFood(p, 18));
     }
 
 
@@ -185,9 +190,10 @@ public class PlayerUtils {
         
         p.getInventory().clearAll();
         p.getCursorInventory().clearAll();
+        p.getOffhandInventory().clearAll();
+        p.getEnderChestInventory().clearAll();
 
-        p.getInventory().sendContents(p);
-        p.getCursorInventory().sendContents(p);
+        p.sendAllInventories();
     }
 
     public static void clearItem(Player player, String itemId) {

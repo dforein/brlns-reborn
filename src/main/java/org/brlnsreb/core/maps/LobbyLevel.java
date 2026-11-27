@@ -10,13 +10,15 @@ import org.powernukkitx.level.Location;
 public class LobbyLevel extends MapLevel {
 
     public Location spawn;
+    public final boolean isMainLobby;
     
     public LobbyLevel(Lobby lobby, boolean matchRelated) {
         super(lobby.getConfig(), lobby.configPath(), matchRelated);
+        isMainLobby = !matchRelated;
     }
 
     protected Level loadLevel(boolean copyWorld) {
-        return LevelManager.loadLobbyLevel(config.getString(configPath + "world"), copyWorld);
+        return LevelManager.loadLobbyLevel(this, config.getString(configPath + "world"), copyWorld);
     }
 
     protected void loadSpawns() {

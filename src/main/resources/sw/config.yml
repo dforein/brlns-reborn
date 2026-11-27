@@ -1,0 +1,92 @@
+settings:
+  min-players: 2
+  max-players: 12
+  physics-enabled: true
+  gamerules:
+    pvp: true
+    doTileDrops: true
+    doEntityDrops: true
+    doMobLoot: true
+    tntExplodes: true
+    mobGriefing: true
+
+lobby:
+  world: sw__lobby
+  spawn-pos: 2374 46 2405
+  spawn-yaw: -29
+  npcs:
+    join:
+      pos: 2379 46 2414
+      text1: '&l&cQuickPlay'
+      text2: '&dJoin: &a%s%d &e%d&7/&e%d'
+      default-yaw: 135
+      skin-file: global/skins/minigame-lobby-join.png
+    back-to-hub:
+      pos: 2379 46 2424
+      text1: '&l&6Back To Hub'
+      text2: '&d%d &eplaying'
+      default-yaw: 90
+      skin-file: global/skins/minigame-lobby-back-to-hub.png
+  holograms:
+    main:
+      pos: 2363 49 2405
+
+game:
+  check-players-at-game-start: true
+  pregame-countdown-seconds: 15
+  duration: 600
+  ending-duration: 10
+  ui-update-ticks: 10
+  exp:
+    kill: 25
+    first-kill: 10
+    killing-spree: 10     #3 kills
+    rampage: 15           #5 kills
+    dominating: 20        #7 kills
+    unstoppable: 30       #9 kills
+  coins:
+    kill: 25
+    unstoppable: 100
+    monster-kill: 120
+
+waiting-lobby:
+  world: sw__waitinglobby
+  spawn-pos: 2414 32 2422
+  spawn-yaw: 180
+  npcs:
+    leave:
+      pos: 2410 32 2404
+      text1: '&l&eReturn To Lobby'
+      default-yaw: -45
+      skin-file: global/skins/waiting-lobby-return-to-lobby.png
+  items:
+    rules-book:
+      name: '&o&l&fRules &r&7- Hold / Right Click'
+      title: Sky Wars Rules
+      author: '@ShadowGaming546, @TrenzKGM, @DS35'
+      content:
+      - |-
+        &lHow to play &aSky&eWars&r&l!
+
+        &r1st STEP
+        &8You can pick a kit at spawn at the NPC but you must have coins!
+
+        &r2nd STEP
+        &8Go into the "Join a Game" NPC or hold on the slime ball in your inventory to join a &aSky&eWars&r game.
+      - |-
+        &r3rd STEP
+        &8Once the game starts you will spawn with your selected kit.
+      
+        &r4th STEP
+        &8Grab items in the chest and gear up to be the best!
+
+        &r5th STEP
+        &8Build over to spawn or other players islands.
+      - |-
+        &r6th STEP
+        &8Kill the other players and be the last one standing alive at the end of the game!
+        &8Do not team with other players, nor hack or exploit glitches: everyone wants to play a nice game!
+      - |-
+        &r7th STEP
+        &8Make sure to be friendly and say GG at the end! 
+        (gg is &l&omandatory&r) (and do not add ez just after or else you will get a perm ban, the big Watcher is watching you)

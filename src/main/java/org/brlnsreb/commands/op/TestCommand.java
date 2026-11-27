@@ -6,6 +6,8 @@ import java.util.List;
 import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.minigame.MinigameType;
 import org.brlnsreb.core.player.CustomPlayer;
+import org.brlnsreb.core.player.PlayerUtils;
+import org.brlnsreb.core.player.CustomPlayer.InteractMode;
 import org.brlnsreb.utils.SoundUtil;
 import org.brlnsreb.utils.messages.ChatMsgs;
 import org.brlnsreb.utils.messages.ChatMsgs.Alignment;
@@ -32,7 +34,7 @@ import org.powernukkitx.plugin.annotation.CommandDefinition;
 @CommandDefinition(
     name = "test",
     permission = "admin",
-    description = "Test command for debug"
+    description = "Test command for debug (do NOT use it without knowing it)"
 )
 
 
@@ -100,8 +102,38 @@ public class TestCommand extends Command {
 
                 Server.getInstance().loadLevel(folderName);
                 return CommandResult.success();
+            }))
+            .then(RouteNode.literal("interact_only_player_blocks").exec(ctx -> {
+                getPlayer(ctx).interactMode = InteractMode.NO_BREAKING_BLOCKS;
+                return CommandResult.success();
+            }))
+            .then(RouteNode.literal("interact_full").exec(ctx -> {
+                getPlayer(ctx).interactMode = InteractMode.FULL;
+                return CommandResult.success();
+            }))
+            .then(RouteNode.literal("id_list").exec(ctx -> {
+                for (Player p : Server.getInstance().getOnlinePlayers().values()) {
+                    ctx.getSender().sendMessage(p.getName() + " UUID:             "+p.getUUID().toString());
+                    ctx.getSender().sendMessage(p.getName() + " XUID:             "+p.getXUID());
+                    ctx.getSender().sendMessage(p.getName() + " DeviceId:         "+p.getClientChainData().getDeviceId());
+                    ctx.getSender().sendMessage(p.getName() + " ClientRandomId:   "+p.getClientChainData().getClientRandomId());
+                    ctx.getSender().sendMessage(p.getName() + " SelfSignedId:     "+p.getClientChainData().getSelfSignedId());
+                    ctx.getSender().sendMessage("--- --- ---");
+                }
+                return CommandResult.success();
+            }))
+            .then(RouteNode.literal("player_state").exec(ctx -> {
+                ctx.getSender().sendMessage(getPlayer(ctx).state.name());
+                return CommandResult.success();
+            }))
+            .then(RouteNode.literal("food_reset").exec(ctx -> {
+                PlayerUtils.scheduleFoodReset(getPlayer(ctx));
+                return CommandResult.success();
+            }))
+            .then(RouteNode.literal("check_win_conditions").exec(ctx -> {
+                getPlayer(ctx).matchCurrent.getGame().checkWinConditions();
+                return CommandResult.success();
             }));
-
     }
 
     private CustomPlayer getPlayer(CommandContext ctx) {

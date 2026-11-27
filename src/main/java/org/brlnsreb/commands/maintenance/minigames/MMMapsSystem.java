@@ -30,6 +30,8 @@ public class MMMapsSystem extends MapsSystem {
         super(MinigameType.MURDER_MYSTERY);
     }
 
+    protected boolean isWeatherFixed() { return true; }
+
     @Override
     public void openForm(Player player) {
         SimpleForm form = createMapsForm();

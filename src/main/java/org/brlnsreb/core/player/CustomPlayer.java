@@ -29,7 +29,7 @@ import org.powernukkitx.entity.EntityLiving;
 import org.powernukkitx.event.entity.EntityDamageByEntityEvent;
 import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.event.entity.EntityDamageEvent.DamageCause;
-import org.powernukkitx.math.BlockFace;
+import org.powernukkitx.math.BlockVector3;
 import org.powernukkitx.math.Vector3;
 import org.powernukkitx.scoreboard.Scoreboard;
 
@@ -46,9 +46,9 @@ public class CustomPlayer extends Player {
     }
 
     public enum InteractMode {
-        NOTHING,
+        NOTHING,                    //only special items (e.g. menu items in lobbies or spectator items)
         LIMITED,                    //doors, fences, trapdoors, buttons, levers, cakes (except lobbies, here cakes not allowed)
-        ONLY_PLAYER_BLOCKS,         //limited + blocks placed by players
+        NO_BREAKING_BLOCKS,         //full but cannot break blocks not placed by players
         FULL
     }
 
@@ -57,7 +57,7 @@ public class CustomPlayer extends Player {
     public boolean attackEvent = false;
 
     public InteractMode interactMode = InteractMode.LIMITED;
-    private static final HashMap<Integer, HashSet<Vector3>> playerBlocks = new HashMap<>();   //Integer = levelId
+    public static final HashMap<Integer, HashSet<BlockVector3>> playerBlocks = new HashMap<>();   //Integer = levelId
 
     public PlayerStateType state = PlayerStateType.LOBBY;
     private WeakReference<Lobby> lobbyCurrent = new WeakReference<>(null);
@@ -78,6 +78,10 @@ public class CustomPlayer extends Player {
 
     public CustomPlayer(@NotNull BedrockServerSession session, @NotNull PlayerInfo info) {
         super(session, info);
+
+        if (this.getXUID().isEmpty()) {
+            this.uuid = PlayerDataManager.createHashedPlayerUuid(clientChainData);
+        }
 
         MainHub.instance.teleportToSpawn(this);
     }
@@ -205,10 +209,10 @@ public class CustomPlayer extends Player {
         int levelId = block.getLevel().getId();
 
         if (!playerBlocks.containsKey(levelId)) {
-            playerBlocks.put(levelId, new HashSet<Vector3>());
+            playerBlocks.put(levelId, new HashSet<BlockVector3>());
         }
 
-        playerBlocks.get(levelId).add(block.getVector3());
+        playerBlocks.get(levelId).add(block.asBlockVector3());
     }
 
     public static void removeLevel(int levelId) {
@@ -216,27 +220,8 @@ public class CustomPlayer extends Player {
     }
 
     @Override
-    public void onBlockBreakStart(Vector3 pos, BlockFace face) {
-        switch (interactMode) {
-            case FULL:
-                super.onBlockBreakStart(pos, face);
-                break;
-
-            case ONLY_PLAYER_BLOCKS:
-                if (playerBlocks.get(level.getId()).contains(pos)) {
-                    super.onBlockBreakStart(pos, face);
-                }
-                break;
-        
-            default:
-                break;
-        }
-    }
-
-    @Override
     public boolean sleepOn(Vector3 pos) {
-        if (interactMode != InteractMode.FULL) return false;
-        return super.sleepOn(pos);
+        return false;
     }
 
 
@@ -313,7 +298,7 @@ public class CustomPlayer extends Player {
         }
 
         //health check
-        if (source.getFinalDamage() < getHealthCurrent()) {
+        if (source.getFinalDamage() < getHealthCurrent() - 1.0F) {
             //OK!
             return super.attack(source);
         }
@@ -326,7 +311,7 @@ public class CustomPlayer extends Player {
                     source.setDamage(1);
                     super.attack(source);               //to show the damage animation
                     this.setHealthCurrent(this.getHealthMax());
-                    matchExpand.onDeath(source.getCause(), this, damager);
+                    matchExpand.onDeath(source, this, damager);
                 }
             }
 

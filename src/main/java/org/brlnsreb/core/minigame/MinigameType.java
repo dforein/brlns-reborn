@@ -1,9 +1,11 @@
 package org.brlnsreb.core.minigame;
 
 import org.brlnsreb.minigames.mm.MurderMystery;
+import org.brlnsreb.minigames.sw.SkyWars;
 
 public enum MinigameType {
-    MURDER_MYSTERY(1, "mm", "§aMurder§2Mystery", "§aM§2M", MurderMystery.class);
+    MURDER_MYSTERY(1, "mm", "§aMurder§2Mystery", "§aM§2M", MurderMystery.class),
+    SKY_WARS(2, "sw", "§aSky§eWars", "§aS§eW", SkyWars.class);
 
     public static final int size = MinigameType.values().length;
 

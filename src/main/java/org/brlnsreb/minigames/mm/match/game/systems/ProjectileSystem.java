@@ -2,7 +2,7 @@ package org.brlnsreb.minigames.mm.match.game.systems;
 
 import org.brlnsreb.minigames.mm.match.game.MMGame;
 import org.brlnsreb.minigames.mm.match.game.entities.ThrownSwordEntity;
-import org.brlnsreb.utils.Cooldown;
+import org.brlnsreb.utils.Cooldowns;
 import org.powernukkitx.Player;
 import org.powernukkitx.entity.Entity;
 import org.powernukkitx.level.Sound;
@@ -12,17 +12,17 @@ public class ProjectileSystem {
     
     private final MMGame game;
     private static double swordThrowSpeed;
-    private final Cooldown cooldown;
+    private final long cooldownMs;
     
     public ProjectileSystem(MMGame game) {
         this.game = game;
         swordThrowSpeed = game.getConfig().getDouble("game.items.sword.throw-speed");
 
-        this.cooldown = Cooldown.seconds(game.getConfig().getInt("game.items.sword.throw-cooldown"));
+        this.cooldownMs = 1000 * game.getConfig().getInt("game.items.sword.throw-cooldown");
     }
     
     public boolean throwSword(Player murderer) {
-        if (!cooldown.checkOrAdd(murderer.getUUID())) return false;
+        if (Cooldowns.checkOrAdd(murderer, cooldownMs)) return false;
 
         Vector3 startVect = murderer.getDirectionVector().divide(2.0).add(
             murderer.x,
@@ -47,7 +47,7 @@ public class ProjectileSystem {
     }
 
     public int getCooldownSeconds(Player murderer) {
-        return cooldown.getSecondsRemaining(murderer.getUUID());
+        return Cooldowns.getRemainingSeconds(murderer);
     }
 
 }

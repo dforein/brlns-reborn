@@ -54,12 +54,12 @@ game:
     spawn-interval-min: 2
     spawn-interval-max: 3
   exp:
-    per-gold: 10
-    per-kill: 15
+    gold: 10
+    kill: 15
     murderer-kills-sheriff: 100
     sheriff-kills-murderer: 600
   coins:
-    per-kill: 25
+    kill: 25
     murderer-kills-sheriff: 300
     sheriff-kills-murderer: 800
   dead-body:

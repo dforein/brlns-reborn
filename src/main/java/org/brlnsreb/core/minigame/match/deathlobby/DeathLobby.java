@@ -62,7 +62,7 @@ public class DeathLobby extends Lobby {
             @Override
             public void onRun(int currentTick) {
                 for (Player p : map.getPlayers().values()) {
-                    Location prev = playerLocs.putIfAbsent(p.getUUID(), p.getLocation());
+                    Location prev = playerLocs.put(p.getUUID(), p.getLocation());
                     if (prev != null && playerLocs.get(p.getUUID()).equals(prev)) {
                         onLeave(p);
                         MainHub.instance.onJoin((CustomPlayer) p);

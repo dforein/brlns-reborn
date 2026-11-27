@@ -59,10 +59,14 @@ public class MMWaitingLobby extends WaitingLobby {
         }
     }
 
-    public void onItemUse(CustomPlayer player, Item item) {
+    public boolean onSpecialItemUse(CustomPlayer player, Item item) {
         switch (item.getId()) {
-            case Item.NETHER_STAR -> votingForm.openForm(player);
+            case Item.NETHER_STAR -> {
+                votingForm.openForm(player);
+                return true;
+            }
         }
+        return false;
     }
 
     public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) {

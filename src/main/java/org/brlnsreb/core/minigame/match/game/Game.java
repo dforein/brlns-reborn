@@ -1,7 +1,9 @@
 package org.brlnsreb.core.minigame.match.game;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.maps.GameMapLevel;
@@ -14,7 +16,9 @@ import org.brlnsreb.core.minigame.match.Match;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.PlayerStateType;
 import org.brlnsreb.core.player.PlayerUtils;
+import org.brlnsreb.core.player.CustomPlayer.DamageMode;
 import org.brlnsreb.core.player.data.PlayerGameData;
+import org.brlnsreb.core.player.data.StatType;
 import org.brlnsreb.core.player.data.database.AccountsManager;
 import org.brlnsreb.utils.TimerSystem;
 import org.brlnsreb.utils.config.Configs;
@@ -25,6 +29,7 @@ import org.brlnsreb.utils.messages.ChatMsgs;
 import org.brlnsreb.utils.messages.Messages;
 import org.brlnsreb.utils.messages.ChatMsgs.Alignment;
 import org.powernukkitx.Player;
+import org.powernukkitx.Server;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.scheduler.ServerScheduler;
 import org.powernukkitx.utils.Config;
@@ -157,13 +162,15 @@ public abstract class Game {
         }
 
         //starting message
-        msgUtil.broadcastMessageBlock(Alignment.CENTER, true,
-            ChatMsgs.BROKENLENS_GAMES,
-            "",
-            "§7- " + minigame.mgt.displayName + " §7-",
-            "",
-            "§7 Starting in "+ secondsCountdown +" seconds..."
-        );
+        if (showStartingMessage()) {
+            msgUtil.broadcastMessageBlock(Alignment.CENTER, true,
+                ChatMsgs.BROKENLENS_GAMES,
+                "",
+                "§7- " + minigame.mgt.displayName + " §7-",
+                "",
+                "§7 Starting in "+ secondsCountdown +" seconds..."
+            );
+        }
 
         //builders message
         List<String> builders = mapSettings.getStringList(map.getConfigPath() + "builders");
@@ -177,11 +184,12 @@ public abstract class Game {
             msgUtil.broadcastPrefix(creditsMsg);
         }
 
-        prepareGame();
+        prepareGame(secondsCountdown);
         onPregameCountdown(secondsCountdown);
     }
 
-    protected abstract void prepareGame();
+    protected abstract boolean showStartingMessage(); 
+    protected abstract void prepareGame(int secondsCountdown);
 
 
     //pregame countdown
@@ -195,11 +203,16 @@ public abstract class Game {
 
             int secondsRemaining = timer.getSecondsRemaining();
             if (secondsRemaining <= 3) {
+                char color = switch (secondsRemaining) {
+                    case 3  -> 'e';
+                    case 2  -> '6';
+                    default -> 'c';
+                };
                 for (CustomPlayer p : players) {
-                    p.sendTitle("§l§a" + secondsRemaining, "", 4, 17, 4);
+                    p.sendTitle("§l§" + color + secondsRemaining, "", 4, 17, 4);
                 }
                 for (CustomPlayer p : spectators) {
-                    p.sendTitle("§l§a" + secondsRemaining, "", 4, 17, 4);
+                    p.sendTitle("§l§" + color + secondsRemaining, "", 4, 17, 4);
                 }
             }
         }, this::onGameStart);
@@ -226,6 +239,8 @@ public abstract class Game {
         state.current = MatchStateType.ENDING;
         
         for (CustomPlayer p : players) {
+            p.setAttackVars(DamageMode.INVULNERABLE, false, false);
+            getGameData(p).incrementStat(StatType.MATCHES_PLAYED);
             prepareAndSaveData(p);
         }
         
@@ -252,17 +267,26 @@ public abstract class Game {
     //</GAME LIFECYCLE>
 
 
-    //getters
+    //getters and others
 
     public boolean isPregameCountdown() { return state.current == MatchStateType.PREGAME_COUNTDOWN; }
     public boolean isInGame() { return state.current == MatchStateType.IN_GAME; }
     public boolean isEnding() { return state.current == MatchStateType.ENDING; }
 
-    protected abstract PlayerGameData getGameData(CustomPlayer player);
+    public abstract void removeGameData(Player player);
+    public abstract PlayerGameData getGameData(Player player);
+
+    public PlayerGameData getGameData(UUID uuid) {
+        Optional<Player> playerOptional = Server.getInstance().getPlayer(uuid);
+        Player player = playerOptional.isPresent() ? playerOptional.get() : null;
+        return getGameData(player);
+    }
+
     public Set<CustomPlayer> getPlayers() { return players; }
     public Set<CustomPlayer> getSpectators() { return spectators; }
     public GameMapLevel getMap() { return map; }
     public Config getConfig() { return config; }
+    public Config getMessages() { return messages; }
     public Messages getMsgUtil() { return msgUtil; }
     public MatchState getState() { return state; }
     public MatchStateType state() { return state.current; }

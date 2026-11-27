@@ -26,7 +26,7 @@ public abstract class SpectatorFormAbstract extends FormAbstract {
 
 
     public void openActionsForm(CustomPlayer spectator) {
-        checkCooldown(spectator);
+        if (checkCooldown(spectator)) return;
 
         SimpleForm form = new SimpleForm("Spectator Actions");
 
@@ -50,7 +50,7 @@ public abstract class SpectatorFormAbstract extends FormAbstract {
 
 
     public void openSpectateForm(CustomPlayer spectator) {
-        if (!checkCooldown(spectator)) return;
+        if (checkCooldown(spectator)) return;
 
         SimpleForm form = new SimpleForm("Spectate player");
 

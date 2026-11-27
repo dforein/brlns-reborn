@@ -20,7 +20,7 @@ public class MenuForm extends FormAbstract {
     private static final int FRIENDS_PER_PAGE = 50;
 
     public static void openForm(CustomPlayer player) {
-        if (!checkCooldown(player)) return;
+        if (checkCooldown(player)) return;
 
         SimpleForm form = new SimpleForm(getStr("title"));
         form.addButton("Manage Friends", p -> {

@@ -1,7 +1,5 @@
 package org.brlnsreb.minigames.mm.match.game.items;
 
-import org.brlnsreb.BrlnsReb;
-import org.brlnsreb.core.minigame.match.MatchStateType;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.PlayerUtils;
 import org.brlnsreb.minigames.mm.match.game.MMGame;

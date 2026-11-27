@@ -19,7 +19,7 @@ import org.brlnsreb.core.player.PlayerUtils;
 import org.brlnsreb.mainhub.items.MainLobbyItemManager;
 import org.brlnsreb.mainhub.messages.MainLobbyMessages;
 import org.brlnsreb.mainhub.ui.MainLobbyBossBar;
-import org.brlnsreb.utils.Cooldown;
+import org.brlnsreb.utils.Cooldowns;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.messages.ChatMsgs;
@@ -46,7 +46,8 @@ public class MainHub extends Lobby {
     private Task launchersTask;
     private List<Vector3> launchersPos;
     private double launchersSpeed;
-    private Cooldown launchersCooldown = Cooldown.seconds(2);
+    private final Object LAUNCHERS_COOLDOWN_KEY = new Object(); 
+    private final long LAUNCHERS_COOLDOWN_MS = 2*1000;
 
     public MainHub() {
         super();
@@ -201,7 +202,7 @@ public class MainHub extends Lobby {
                     double floorY = p.getFloorY();
                     for (Vector3 pos : launchersPos) {
                         if (floorX == pos.x && floorZ == pos.z && floorY == pos.y) {
-                            if (!launchersCooldown.checkOrAdd(p.getUUID())) break;
+                            if (Cooldowns.checkOrAdd(p, LAUNCHERS_COOLDOWN_KEY, LAUNCHERS_COOLDOWN_MS)) break;
 
                             Vector3 direction = p.getDirectionVector();
                             p.motionX += direction.x * launchersSpeed;

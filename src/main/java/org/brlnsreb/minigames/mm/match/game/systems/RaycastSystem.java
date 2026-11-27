@@ -7,7 +7,7 @@ import org.powernukkitx.math.Vector3;
 import org.powernukkitx.scheduler.ServerScheduler;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.minigames.mm.match.game.MMGame;
-import org.brlnsreb.utils.Cooldown;
+import org.brlnsreb.utils.Cooldowns;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -21,8 +21,8 @@ public class RaycastSystem {
     private static double maxDistance;
     private static double maxDistanceSq;
     private static double step;
-    private final double cooldownTicks;
-    private final Cooldown cooldown;
+    private final long cooldownMs;
+    private final int cooldownTicks;
     
     public RaycastSystem(MMGame game, ServerScheduler scheduler) {
         this.game = game;
@@ -32,12 +32,12 @@ public class RaycastSystem {
         maxDistanceSq = Math.pow(maxDistance + 2, 2);
         step = game.getConfig().getDouble("game.items.hoe.raycast-step");
 
-        this.cooldownTicks = game.getConfig().getDouble("game.items.hoe.shoot-cooldown") * 20;
-        this.cooldown = Cooldown.ticks(cooldownTicks);
+        this.cooldownMs = Cooldowns.secondsToMs(game.getConfig().getDouble("game.items.hoe.shoot-cooldown"));
+        this.cooldownTicks = Cooldowns.msToTicks(cooldownMs);
     }
     
     public CustomPlayer shoot(CustomPlayer shooter) {
-        if (!cooldown.checkOrAdd(shooter.getUUID())) return null;
+        if (Cooldowns.checkOrAdd(shooter, cooldownMs)) return null;
 
         Level level = game.getMap().level;
 

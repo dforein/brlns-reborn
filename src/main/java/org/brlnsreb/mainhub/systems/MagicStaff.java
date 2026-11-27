@@ -2,7 +2,7 @@ package org.brlnsreb.mainhub.systems;
 
 import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.player.CustomPlayer;
-import org.brlnsreb.utils.Cooldown;
+import org.brlnsreb.utils.Cooldowns;
 import org.brlnsreb.utils.SoundUtil;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.messages.ChatMsgs;
@@ -16,7 +16,8 @@ import org.powernukkitx.utils.Config;
 
 public class MagicStaff {
 
-    private static Cooldown cooldown;
+    private static final Object COOLDOWN_KEY = new Object();
+    private static long cooldownMs;
     private static double snowballSpeed;
 
     public static void init() {
@@ -25,15 +26,16 @@ public class MagicStaff {
 
     public static void onConfigReload() {
         Config config = Configs.getGlobalConfig();
-        cooldown = Cooldown.seconds(config.getInt("lobby.items.magic-staff.cooldown"));
+        cooldownMs = 1000 * config.getInt("lobby.items.magic-staff.cooldown");
         snowballSpeed = config.getDouble("lobby.items.magic-staff.snowball-speed");
     }
 
     public static void doMagic(CustomPlayer player) {
-        if (!cooldown.checkOrAdd(player.getUUID())) {
+        if (Cooldowns.checkOrAdd(player, COOLDOWN_KEY, cooldownMs)) {
             player.sendMessage(ChatMsgs.ERROR_PFX + "Slow down!");
             player.sendMessage(ChatMsgs.ERROR_PFX + "Recharging power... wait §e" 
-                    + cooldown.getSecondsRemaining(player.getUUID()) + " §cseconds");
+                    + Cooldowns.getRemainingSeconds(player, COOLDOWN_KEY)
+                    + " §cseconds");
             return;
         }
 

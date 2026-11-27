@@ -15,6 +15,8 @@ import java.util.stream.Stream;
 
 import org.apache.commons.io.FileUtils;
 import org.brlnsreb.BrlnsReb;
+import org.brlnsreb.core.maps.LobbyLevel;
+import org.brlnsreb.core.maps.MapLevel;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.config.YamlUtil;
@@ -61,9 +63,9 @@ public class LevelManager {
     private static final String DUPLICATE_FOLDERS_TXT_PATH = BrlnsReb.instance.getDataFolder() + "/zz__internal_data/duplicate-folders.txt";
 
     private static Server server;
-    private static final Set<Integer> mainLobbyLevels = new HashSet<>();
-    private static final Map<Integer, Integer> enabledPhysicsLevels = new HashMap<>();        // level id -> range of blocks from players (-1 = all world)
+    private static final Map<Integer, MapLevel> mapLevels = new ConcurrentHashMap<>();
     private static final Set<String> reservedFolderNames = ConcurrentHashMap.newKeySet();
+    private static final Map<Integer, Integer> enabledPhysicsLevels = new HashMap<>();        // level id -> range of blocks from players (-1 = all world)
 
     public static void init() {
         server = Server.getInstance();
@@ -100,17 +102,16 @@ public class LevelManager {
         );
     }
 
-    public static Level loadLobbyLevel(String levelName, boolean copyWorld) {
-        Level newLevel = loadLevel(levelName, true, copyWorld, null);
-        if (!copyWorld) mainLobbyLevels.add(newLevel.getId());
+    public static Level loadLobbyLevel(MapLevel map, String levelName, boolean copyWorld) {
+        Level newLevel = loadLevel(map, levelName, true, copyWorld, null);
         return newLevel;
     }
 
-    public static Level loadLevel(String levelName, Config config) {
-        return loadLevel(levelName, false, true, config);
+    public static Level loadLevel(MapLevel map, String levelName, Config config) {
+        return loadLevel(map, levelName, false, true, config);
     }
 
-    private static Level loadLevel(String levelName, boolean isLobby, boolean copyWorld, Config config) {
+    private static Level loadLevel(MapLevel map, String levelName, boolean isLobby, boolean copyWorld, Config config) {
         if (!getAllLevelNames().contains(levelName)) return null;
 
         String folderName = levelName;
@@ -149,8 +150,9 @@ public class LevelManager {
         //load level
         server.loadLevel(folderName);
         Level loadedLevel = server.getLevelByName(folderName);
-        loadedLevel.setAutoSave(false);
+        mapLevels.put(loadedLevel.getId(), map);
 
+        loadedLevel.setAutoSave(false);
         setGameRules(loadedLevel, isLobby, config);
 
         return loadedLevel;
@@ -161,6 +163,8 @@ public class LevelManager {
     }
 
     public static void unloadLevel(Level level) {
+        mapLevels.remove(level.getId());
+
         String folderName = level.getFolderName();
         List<Level> unloading = new ArrayList<>();
 
@@ -179,6 +183,8 @@ public class LevelManager {
         synchronized(reservedFolderNames) {
             reservedFolderNames.remove(folderName);
         }
+
+        //ItemManager.onLevelUnload(level); //CHEST2
     }
 
 
@@ -270,8 +276,18 @@ public class LevelManager {
 
     //utils
 
+    public static MapLevel getMapLevel(Level level) {
+        return mapLevels.get(level.getId());
+    }
+
     public static boolean isMainLobby(Level level) {
-        return mainLobbyLevels.contains(level.getId());
+        MapLevel map = mapLevels.get(level.getId());
+        if (map == null) return false;
+
+        if (map instanceof LobbyLevel lobby) {
+            return lobby.isMainLobby;
+        }
+        return false;
     }
 
     public static HashSet<String> getAllLevelNames() {

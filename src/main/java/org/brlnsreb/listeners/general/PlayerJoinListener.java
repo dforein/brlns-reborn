@@ -9,7 +9,7 @@ import org.powernukkitx.event.player.PlayerJoinEvent;
 import org.powernukkitx.plugin.annotation.EventListener;
 
 @EventListener
-public class PlayerCreationListener implements Listener {
+public class PlayerJoinListener implements Listener {
 
     @EventHandler
     public void onPlayerCreation(PlayerCreationEvent event) {

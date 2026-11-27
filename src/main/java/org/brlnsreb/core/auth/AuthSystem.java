@@ -27,7 +27,7 @@ public class AuthSystem extends FormAbstract {
     }
 
     public static void openForm(CustomPlayer player) {
-        if (!checkCooldown(player)) return;
+        if (checkCooldown(player)) return;
 
         String path = "auth.form.";
 

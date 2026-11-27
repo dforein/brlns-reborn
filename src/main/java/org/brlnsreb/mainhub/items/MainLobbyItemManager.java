@@ -5,6 +5,7 @@ import org.brlnsreb.core.player.PlayerUtils;
 import org.brlnsreb.mainhub.systems.MagicStaff;
 import org.brlnsreb.mainhub.ui.GamesForm;
 import org.brlnsreb.mainhub.ui.MenuForm;
+import org.brlnsreb.utils.Cooldowns;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.items.ItemManager;
 import org.powernukkitx.Player;
@@ -25,13 +26,17 @@ public class MainLobbyItemManager extends ItemManager {
         MagicStaff.onConfigReload();
     } 
 
-    public void onItemUse(CustomPlayer player, Item item) {
+    public boolean onSpecialItemUse(CustomPlayer player, Item item) {
+        if (Cooldowns.checkOrAdd(player, SPECIAL_ITEMS_COOLDOWN_KEY, SPECIAL_ITEMS_COOLDOWN_MS)) return false;
+        
         switch (item.getId()) {
             case Item.ORANGE_DYE -> GamesForm.openForm(player);
             case Item.PURPLE_DYE -> MenuForm.openForm(player);
             case Item.BLAZE_ROD  -> MagicStaff.doMagic(player);
             case Item.SLIME_BALL -> player.minigameCurrent.onMatchJoin(player);
+            default -> { return false; }
         }
+        return true;
     }
 
     public void giveMainHubItems(Player player) {

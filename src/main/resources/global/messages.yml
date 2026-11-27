@@ -25,6 +25,17 @@ match:
     timer-shortened: '&aTimer shortened to %d seconds'
   game:
     map-credits: '&eMap created by &d%s'
+    kills:
+      assist: '&eAssist &7(&c%s&7) &e+%dC &a+%dEXP'
+      2-kill: '&eDouble Kill! &a+%dEXP'
+      3-kill: '&eTriple Kill! &a+%dEXP'
+      4-kill: '&eMulti Kill! &a+%dEXP'
+      5-kill: '&eUltra Kill! &a+%dEXP'
+      6-kill: '&eMonster Kill! &a+%dEXP'
+      7-kill: '&eRampage! &a+%dEXP'
+      8-kill: '&eUnstoppable! &a+%dEXP'
+      9-kill: '&eWICKED SICK! &a+%dEXP'
+      10-plus-kill: '&eGODLIKE! %d in a row! &a+%dEXP'
     spectator:
       teleported-to: '&aTeleported to &e%s''s &alocation'
       player-not-available: '&cPlayer is no longer available!'

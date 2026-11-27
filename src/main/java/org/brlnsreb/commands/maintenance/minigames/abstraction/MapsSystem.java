@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.levels.LevelManager;
 import org.brlnsreb.core.minigame.MinigameType;
-import org.brlnsreb.utils.abstraction.FormAbstract;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.items.ItemManager;
 import org.brlnsreb.utils.level.Weather;
@@ -25,10 +24,11 @@ import org.powernukkitx.utils.Config;
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectObjectImmutablePair;
 
-public class MapsSystem extends FormAbstract {
+public abstract class MapsSystem {
 
     protected final MinigameType mgt;
     protected final Config maps;
+    protected final boolean isWeatherFixed;
 
     public static final ConcurrentHashMap<UUID, Pair<Vector3, Vector3>> minMaxMap = new ConcurrentHashMap<>();
     public static final ConcurrentHashMap<UUID, ArrayList<Vector3>> spawnsMap = new ConcurrentHashMap<>();
@@ -46,7 +46,11 @@ public class MapsSystem extends FormAbstract {
             }, 
             5*60*20, 5*60*20
         );
+
+        isWeatherFixed = isWeatherFixed();
     }
+
+    protected abstract boolean isWeatherFixed();
 
     private void removeOfflinePlayers(ConcurrentHashMap<UUID, ? extends Object> hashMap) {
         hashMap.keySet().removeIf(uuid -> Server.getInstance().getPlayer(uuid).isEmpty());
@@ -70,10 +74,12 @@ public class MapsSystem extends FormAbstract {
     protected void editDefaultMap(Player player) {
         CustomForm form = new CustomForm(mgt.nameTag.toUpperCase() + " default map");
         List<String> enabledMaps = maps.getStringList("enabled-maps");
+        if (enabledMaps.isEmpty()) enabledMaps.add("");
+        int defaultMapIndex = Math.max(0, enabledMaps.indexOf(maps.getString("default-map")));
 
         form.addLabel("§7Choose the default map from the list of enabled maps.\n" 
                 + "It is used as fallback in case another map is not available for some reason.");
-        form.addDropdown("Default map", enabledMaps, enabledMaps.indexOf(maps.getString("default-map")));
+        form.addDropdown("Default map", enabledMaps, defaultMapIndex);
 
         form.send(player);
         form.onSubmit((p, response) -> {
@@ -172,7 +178,7 @@ public class MapsSystem extends FormAbstract {
         form.addInput("§lName§r §7the actual name displayed to players", "e.g. The Grand Hotel");
         form.addInput("§lWorld§r §7the folder name of the world", "e.g. the_grand_hotel or mapId");
         form.addToggle("§lNight vision§r", true);
-        form.addDropdown("§lWeather§r", Weather.getStringList());
+        if (isWeatherFixed) form.addDropdown("§lWeather§r", Weather.getStringList());
         form.addInput("§lBuilders§r §7divided by commas\n(NO unnecessary spaces for commas)", "e.g. Alice,Bob Bobby,Chloe_rine");
         form.addInput("§lBuilders team§r", "e.g. @BrokenLensCommunity");
         form.addToggle("§lEnable map§r", true);
@@ -204,7 +210,7 @@ public class MapsSystem extends FormAbstract {
             maps.set(path + "min", Math.min(min.x, max.x)+" "+Math.min(min.y, max.y)+" "+Math.min(min.z, max.z));
             maps.set(path + "max", Math.max(max.x, min.x)+" "+Math.max(max.y, min.y)+" "+Math.max(max.z, min.z));
             maps.set(path + "night-vision", response.getToggleResponse(i++));
-            maps.set(path + "weather", response.getDropdownResponse(i++).elementText());
+            if (isWeatherFixed) maps.set(path + "weather", response.getDropdownResponse(i++).elementText());
             maps.set(path + "builders", response.getInputResponse(i++).split(","));
             maps.set(path + "builders-team", response.getInputResponse(i++));
             maps.set(path + "spawns", spawns);
@@ -322,11 +328,13 @@ public class MapsSystem extends FormAbstract {
             maps.getString(path + "max")
         );
         form.addToggle("§lNight vision§r", maps.getBoolean(path + "night-vision"));
-        form.addDropdown(
-            "§lWeather§r", 
-            Weather.getStringList(), 
-            Weather.getStringList().indexOf(maps.getString(path + "weather"))
-        );
+        if (isWeatherFixed) {
+            form.addDropdown(
+                "§lWeather§r", 
+                Weather.getStringList(), 
+                Weather.getStringList().indexOf(maps.getString(path + "weather"))
+            );
+        }
         form.addInput(
             "§lBuilders§r §7divided by commas", 
             "e.g. Alice,Bob Bobby,Chloe_rine", 
@@ -385,7 +393,7 @@ public class MapsSystem extends FormAbstract {
             maps.set(path_ + "min", min);
             maps.set(path_ + "max", max);
             maps.set(path_ + "night-vision", response.getToggleResponse(i++));
-            maps.set(path_ + "weather", response.getDropdownResponse(i++).elementText());
+            if (isWeatherFixed) maps.set(path_ + "weather", response.getDropdownResponse(i++).elementText());
             maps.set(path_ + "builders", response.getInputResponse(i++).split(","));
             maps.set(path_ + "builders-team", response.getInputResponse(i++));
             maps.save();

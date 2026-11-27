@@ -1,15 +1,16 @@
 package org.brlnsreb.utils.abstraction;
 
-import org.brlnsreb.utils.Cooldown;
+import org.brlnsreb.utils.Cooldowns;
 import org.powernukkitx.Player;
 
 public abstract class FormAbstract {
 
-    protected static final Cooldown openingCooldown = Cooldown.seconds(0.5);
+    protected static final Object OPENING_COOLDOWN_KEY = new Object();
+    protected static final long OPENING_COOLDOWN_MS = 500;
 
     protected static boolean checkCooldown(Player player) {
-        boolean check = openingCooldown.checkOrAdd(player.getUUID());
-        if (check) player.getInventory().setHeldItemIndex(0);
+        boolean check = Cooldowns.checkOrAdd(player, OPENING_COOLDOWN_KEY, OPENING_COOLDOWN_MS);
+        if (!check) player.getInventory().setHeldItemIndex(0);
         
         return check;
     }
