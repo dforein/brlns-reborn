@@ -180,6 +180,10 @@ public class BrlnsReb extends PluginBase {
     private void setSettings() {
         server = getServer();
         var settings = server.getSettings();
+        Config config = Configs.getGlobalConfig();
+
+        settings.baseSettings().motd(config.getString("motd"));
+        settings.baseSettings().subMotd(config.getString("sub-motd"));
 
         settings.baseSettings().safeSpawn(false);
         settings.baseSettings().xboxAuth(false);
