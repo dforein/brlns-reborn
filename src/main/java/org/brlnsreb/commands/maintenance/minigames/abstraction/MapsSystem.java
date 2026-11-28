@@ -147,9 +147,11 @@ public abstract class MapsSystem {
 
         player.sendMessage(
             "[§aTips§r] Go to your map world with §e/world tp§r, then use the items given to set with" 
-            + " your own position each §lMinimum§r and §lMaximum§r coordinate of your map, because §cbelow Min§r"
-            + " and §cabove Max§r players will die for §dvoid§r. Also Min and Max will be used in certain minigame"
-            + " settings to scan the map (e.g. MurderMystery for gold spawn mapping)."
+            + " your own position each §lMinimum§r and §lMaximum§r coordinate of your map. Don't worry if"
+            + " you selected some coordinates in Min higher than Max or viceversa, since they will be"
+            + " automatically reordered later. Min and Max will be used in certain minigame settings to scan"
+            + " the map (e.g. MurderMystery for gold spawn mapping), and/or as limits of block placing, and/or"
+            + " as void borders (with certain death)."
         );
     }
 
