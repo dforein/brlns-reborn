@@ -54,12 +54,6 @@ match:
     items:
       game-poll:
         name: '&o&l&dGame Poll &r&7- Hold / Right Click'
-        times:
-        - Day
-        - Sunrise
-        - Sunset
-        - Night
-
   game:
     weapon-damage-factor: 0.4
     kills:
@@ -78,7 +72,6 @@ match:
           name: '&l&o&eTeleporter'
         actions:
           name: '&l&o&eActions'
-
   death-lobby:
     world: _deathlobby
     spawn-pos: 71 10 -146
