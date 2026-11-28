@@ -4,9 +4,9 @@ import org.powernukkitx.level.Level;
 
 public enum TimeOfDay {
     DAY("Day", 6000),
+    SUNRISE("Sunrise", 23000),
     SUNSET("Sunset", 12000),
-    NIGHT("Night", 18000),
-    MIDNIGHT("Midnight", 20000),;
+    NIGHT("Midnight", 20000);
 
     public final String displayName;
     public final int timeValue;
@@ -19,9 +19,9 @@ public enum TimeOfDay {
     public static TimeOfDay get(String timeName) {
         return switch (timeName.toLowerCase()) {
             case "day"      -> DAY;
+            case "sunrise"  -> SUNRISE;
             case "sunset"   -> SUNSET;
             case "night"    -> NIGHT;
-            case "midnight" -> MIDNIGHT;
             default         -> null;
         };
     }
