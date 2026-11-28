@@ -43,9 +43,10 @@ public class PlayerUtils {
             if (lobby) {
                 lobbyTeleport(p, loc);
             } else {
+                p.lastWorldLoc = loc;
                 p.setMotion(Vector3.ZERO);
                 p.teleport(loc.add(Y_ADDITION));    //adding y component to avoid falling through blocks (e.g. when tp on carpets)
-                BrlnsReb.getScheduler().scheduleDelayedTask(() -> checkPlayerAfterWorldChange(p, loc), 30);
+                BrlnsReb.getScheduler().scheduleDelayedTask(() -> checkPlayerAfterWorldChange(p), 30);
             }
 
             p.getInventory().setHeldItemIndex(0);
@@ -63,9 +64,9 @@ public class PlayerUtils {
         }
     }
 
-    private static void checkPlayerAfterWorldChange(CustomPlayer p, Location loc) {
-        if (p.y < loc.y - 1.0) {
-            p.teleport(loc.add(Y_ADDITION));
+    private static void checkPlayerAfterWorldChange(CustomPlayer p) {
+        if (p.isOnline() && p.y < p.lastWorldLoc.y - 1.0) {
+            p.teleport(p.lastWorldLoc.add(Y_ADDITION));
         }
     }
 
@@ -73,10 +74,11 @@ public class PlayerUtils {
     //lobby-specific
 
     public static void lobbyTeleport(CustomPlayer p, Location loc) {
+        p.lastWorldLoc = loc;
         p.teleport(loc.add(0.0, 1.0, 0.0));
         p.setMotion(LOBBY_TP_MOTION);
 
-        BrlnsReb.getScheduler().scheduleDelayedTask(() -> checkPlayerAfterWorldChange(p, loc), 40);
+        BrlnsReb.getScheduler().scheduleDelayedTask(() -> checkPlayerAfterWorldChange(p), 40);
     }
 
     public static void setLobbyState(CustomPlayer p, PlayerStateType oldState, PlayerStateType newState) {

@@ -28,6 +28,7 @@ import org.powernukkitx.entity.EntityLiving;
 import org.powernukkitx.event.entity.EntityDamageByEntityEvent;
 import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.event.entity.EntityDamageEvent.DamageCause;
+import org.powernukkitx.level.Location;
 import org.powernukkitx.math.BlockVector3;
 import org.powernukkitx.math.Vector3;
 import org.powernukkitx.scoreboard.Scoreboard;
@@ -62,6 +63,7 @@ public class CustomPlayer extends Player {
     private WeakReference<Lobby> lobbyCurrent = new WeakReference<>(null);
     public Minigame minigameCurrent = null;
     public Match matchCurrent = null;
+    public Location lastWorldLoc = null;
     
     public String grayNameTag;              //used especially in lobby
     public String greenNameTag;             //used especially in waiting lobby/ingame
