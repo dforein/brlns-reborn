@@ -113,10 +113,8 @@ public class SWListenerAccess extends ListenerAccess {
             );
         }
 
-        if (event.getFinalDamage() < player.getHealthCurrent()) {
-            //update health counter in nameTag
-            BrlnsReb.getScheduler().scheduleTask(() -> game.updateNameTag(player));
-        }
+        //update health counter in nameTag (skips on death)
+        BrlnsReb.getScheduler().scheduleTask(() -> game.updateNameTag(player));
     }
 
     @Override
