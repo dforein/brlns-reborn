@@ -3,7 +3,7 @@ enabled-minigames:
   sw: true
 
 motd: BrokenLens Reborn
-sub-motd: ':: unofficial brlsn remake'
+sub-motd: ':: unofficial brlns remake'
 server-location: EUROPE
 
 lobby:
