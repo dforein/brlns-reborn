@@ -10,6 +10,7 @@ import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.levels.LevelManager;
 import org.brlnsreb.core.minigame.MinigameType;
 import org.brlnsreb.utils.config.Configs;
+import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.items.ItemManager;
 import org.brlnsreb.utils.level.Weather;
 import org.powernukkitx.Player;
@@ -182,7 +183,7 @@ public abstract class MapsSystem {
         form.addToggle("§lNight vision§r", true);
         if (isWeatherFixed) form.addDropdown("§lWeather§r", Weather.getStringList());
         form.addInput("§lBuilders§r §7divided by commas\n(NO unnecessary spaces for commas)", "e.g. Alice,Bob Bobby,Chloe_rine");
-        form.addInput("§lBuilders team§r", "e.g. @BrokenLensCommunity");
+        form.addInput("§lBuilders team§r", "e.g. @BrokenLens BuildTeam");
         form.addToggle("§lEnable map§r", true);
 
         form.send(player);
@@ -319,15 +320,17 @@ public abstract class MapsSystem {
             "e.g. the_grand_hotel", 
             maps.getString(path + "world")
         );
+        Vector3 min = YamlUtil.parseVector3(maps.getString(path + "min"));
         form.addInput(
             "§lMin§r §7the minimum coordinates below which players die",
             "e.g. 12 -2 10",
-            maps.getString(path + "min")
+            min.getFloorX()+" "+min.getFloorY()+" "+min.getFloorZ()
         );
+        Vector3 max = YamlUtil.parseVector3(maps.getString(path + "max"));
         form.addInput(
             "§lMax§r §7the maximum coordinates above which players die",
             "e.g. 213 40 324",
-            maps.getString(path + "max")
+            max.getFloorX()+" "+max.getFloorY()+" "+max.getFloorZ()
         );
         form.addToggle("§lNight vision§r", maps.getBoolean(path + "night-vision"));
         if (isWeatherFixed) {
@@ -344,7 +347,7 @@ public abstract class MapsSystem {
         );
         form.addInput(
             "§lBuilders team§r", 
-            "e.g. @BrokenLensCommunity", 
+            "e.g. @BrokenLens BuildTeam", 
             maps.getString(path + "builders-team")
         );
 
@@ -362,13 +365,13 @@ public abstract class MapsSystem {
                 editMap(p, mapId, "World folder does not exist.");
                 return;
             }
-            String min = response.getInputResponse(i++);
-            String max = response.getInputResponse(i++);
-            if (!min.matches("^-?\\d+ -?\\d+ -?\\d+$")) {
+            String minStr = response.getInputResponse(i++);
+            String maxStr = response.getInputResponse(i++);
+            if (!minStr.matches("^-?\\d+ -?\\d+ -?\\d+$")) {
                 editMap(p, mapId, "Invalid Min coordinates: they must be 3 whole numbers separated by a single space between each other.");
                 return;
             }
-            if (!max.matches("^-?\\d+ -?\\d+ -?\\d+$")) {
+            if (!maxStr.matches("^-?\\d+ -?\\d+ -?\\d+$")) {
                 editMap(p, mapId, "Invalid Max coordinates: they must be 3 whole numbers separated by a single space between each other.");
                 return;
             }
@@ -392,8 +395,8 @@ public abstract class MapsSystem {
             }
             maps.set(path_ + "name", name);
             maps.set(path_ + "world", world);
-            maps.set(path_ + "min", min);
-            maps.set(path_ + "max", max);
+            maps.set(path_ + "min", minStr);
+            maps.set(path_ + "max", maxStr);
             maps.set(path_ + "night-vision", response.getToggleResponse(i++));
             if (isWeatherFixed) maps.set(path_ + "weather", response.getDropdownResponse(i++).elementText());
             maps.set(path_ + "builders", response.getInputResponse(i++).split(","));
