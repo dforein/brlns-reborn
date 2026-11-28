@@ -56,14 +56,6 @@ public class SWWaitingLobby extends WaitingLobby {
         }
     }
 
-    @Override
-    protected void finalizeVoting() {
-        super.finalizeVoting();
-        
-        selectedTime = timeVoting.getMostVoted();
-        selectedWeather = weatherVoting.getMostVoted();
-    }
-
     public boolean onSpecialItemUse(CustomPlayer player, Item item) {
         switch (item.getId()) {
             case Item.NETHER_STAR -> {

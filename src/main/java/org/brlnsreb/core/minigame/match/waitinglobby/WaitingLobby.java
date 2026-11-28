@@ -42,6 +42,7 @@ public abstract class WaitingLobby extends Lobby {
     protected final int secondsShortenedCountdown;
     protected boolean countdownShortened = false;
 
+    protected final Config mapSettings;
     protected final Messages msgUtil;
     protected final WaitingLobbyBossBar bossBar;
     protected final WaitingLobbyScoreboard scoreboard;
@@ -82,6 +83,7 @@ public abstract class WaitingLobby extends Lobby {
             ),
         10);
 
+        this.mapSettings = match.getMapSettings();
         this.msgUtil = match.getMsgUtil();
         this.bossBar = new WaitingLobbyBossBar(this, secondsCountdown);
         this.scoreboard = new WaitingLobbyScoreboard(match);
@@ -299,7 +301,7 @@ public abstract class WaitingLobby extends Lobby {
     //OVERRIDE if you need more voting options
     protected void prepareVoting() {
         if (mapVoting.getAvailableOptions() == null) {
-            List<String> availableMapIds = minigame.getAvailableMapIds();
+            List<String> availableMapIds = mapSettings.getStringList("enabled-maps");
         
             while (availableMapIds.size() > 4) {
                 availableMapIds.remove(
@@ -327,6 +329,14 @@ public abstract class WaitingLobby extends Lobby {
                 match.forceStop();
                 return;
             }
+        }
+
+        selectedTime = (timeVoting != null) ? timeVoting.getMostVoted() : TimeOfDay.DAY;
+        selectedWeather = (weatherVoting != null) 
+            ? weatherVoting.getMostVoted() 
+            : Weather.get(mapSettings.getString("maps." + selectedMapId + ".weather"));
+        if (selectedWeather == null) {
+            selectedWeather = Weather.CLEAR;
         }
     }
 

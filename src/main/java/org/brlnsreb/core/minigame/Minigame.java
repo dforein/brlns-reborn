@@ -3,7 +3,6 @@ package org.brlnsreb.core.minigame;
 import java.util.ArrayDeque;
 import java.util.BitSet;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Queue;
 
 import org.brlnsreb.BrlnsReb;
@@ -161,7 +160,6 @@ public abstract class Minigame {
 
     public int getMinPlayers() { return config.getInt("settings.min-players"); }
     public int getMaxPlayers() { return config.getInt("settings.max-players"); }
-    public List<String> getAvailableMapIds() { return mapSettings.getStringList("enabled-maps"); }
 
     public MinigameLobby getLobby() { return lobby; }
     public HashSet<Match> getMatches() { return matches; }

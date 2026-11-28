@@ -49,16 +49,6 @@ public class MMWaitingLobby extends WaitingLobby {
         }
     }
 
-    @Override
-    protected void finalizeVoting() {
-        super.finalizeVoting();
-        
-        selectedTime = timeVoting.getMostVoted();
-        if (selectedTime == null) {
-            selectedTime = TimeOfDay.DAY;
-        }
-    }
-
     public boolean onSpecialItemUse(CustomPlayer player, Item item) {
         switch (item.getId()) {
             case Item.NETHER_STAR -> {
