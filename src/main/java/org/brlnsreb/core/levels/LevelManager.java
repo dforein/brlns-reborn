@@ -183,8 +183,6 @@ public class LevelManager {
         synchronized(reservedFolderNames) {
             reservedFolderNames.remove(folderName);
         }
-
-        //ItemManager.onLevelUnload(level); //CHEST2
     }
 
 

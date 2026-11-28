@@ -115,41 +115,5 @@ public class ItemManager {
         tag.putByte("Unbreakable", 1);
         item.setNbt(tag);
     }
-
-
-    /*//chests
-
-    public static FakeInventory getChestInventory(BlockChest chest) {
-        Map<Vector3, FakeInventory> chests = chestMap.get(chest.level.getId());
-        if (chests == null) return null;
-        return chests.get(chest.getVector3());
-    }
-
-    public static FakeInventory getOrCreateChestInventory(int levelId, Vector3 pos) {
-        Map<Vector3, FakeInventory> chests = chestMap.get(levelId);
-        if (chests == null) {
-            chests = new ConcurrentHashMap<>();
-            chestMap.put(levelId, chests);
-        }
-
-        FakeInventory inventory = chests.get(pos);
-        if (inventory == null) {
-            inventory = new FakeInventory(FakeInventoryType.CHEST);
-            inventory.setTitle("BrokenLens Chest");
-            chests.put(pos, inventory);
-        }
-
-        return inventory;
-    }
-
-    public static void onChestBreak(BlockChest chest) {
-        Map<Vector3, FakeInventory> chests = chestMap.get(chest.level.getId());
-        if (chests == null) return;
-        chests.remove(chest.getVector3());
-    }
-
-    public static void onLevelUnload(Level level) {
-        chestMap.remove(level.getId());
-    }*/ //CHEST2
     
 }

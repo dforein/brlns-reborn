@@ -62,7 +62,7 @@ public class SWGame extends GameExpand {
                 if (!map.level.isChunkLoaded(cx, cz)) {
                     map.level.loadChunk(cx, cz);
                 }
-                //items.createAndFillChest(map.level.getId(), pos);//CHEST2
+
                 SWItemManager.fillChest((BlockEntityChest) map.level.getBlockEntity(pos));
             }
         } else {
@@ -93,7 +93,7 @@ public class SWGame extends GameExpand {
 
     protected void onJoinPreparePlayer(CustomPlayer player) {
         player.interactMode = InteractMode.FULL;
-        player.setAttackVars(DamageMode.FULL_NO_FALL_DAMAGE, false, true);
+        player.setAttackVars(DamageMode.FULL, false, true);
         player.setGamemode(CustomPlayer.SURVIVAL);
 
         SWItemManager.giveBasicKit(player);
@@ -166,9 +166,6 @@ public class SWGame extends GameExpand {
             }
         };
         scheduler.scheduleRepeatingTask(updateUiTask, config.getInt("game.ui-update-ticks"));
-
-        //player check at game start
-        checkWinConditions();
     }
     
     
@@ -282,6 +279,8 @@ public class SWGame extends GameExpand {
     //features
 
     public void updateNameTag(CustomPlayer player) {
+        if (!players.contains(player)) return;
+
         int health = (int) (player.getHealthCurrent() * 5);     //max health: 20 * 5 = 100
 
         String healthColor;
@@ -298,7 +297,7 @@ public class SWGame extends GameExpand {
     //check win conditions
 
     public boolean checkWinConditions() {
-        if (!this.isInGame()) return false;
+        if (!this.isInGame() && !this.isPregameCountdown()) return false;
         if (players.size() == 0) match.forceStop();
 
         if (players.size() == 1) {

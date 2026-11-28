@@ -62,17 +62,6 @@ public class BlockPlaceBreakListener implements Listener {
         if (event.isCancelled()) return;
         if (player.matchCurrent == null) return;
         player.matchCurrent.getListenerAccess().onBlockBreak(player, event);
-        /*if (event.getBlock() instanceof BlockChest chest) {
-            FakeInventory inventory = ItemManager.getChestInventory(chest);
-            if (inventory == null) return;
-            
-            for (Player p : inventory.getViewers()) {
-                p.removeWindow(inventory);
-            }
-            for (Item item : inventory.getContents().values()) {
-                chest.level.dropItem(chest, item, null, true, 40);
-            }
-        }*///CHEST2
     }
 
 }

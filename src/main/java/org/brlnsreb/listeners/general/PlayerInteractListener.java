@@ -46,15 +46,7 @@ public class PlayerInteractListener implements Listener {
         if (player.interactMode == InteractMode.FULL || player.interactMode == InteractMode.NO_BREAKING_BLOCKS) {
             if (isRightClick) {
                 if (event.getBlock() instanceof BlockChest chest) {
-                    if (player.matchCurrent.getListenerAccess().onChestOpening(player, chest)) {     //TODO add setCancelled if false
-                        /*BlockEntityChest chestBlockEntity = chest.getOrCreateBlockEntity();
-                        if (chestBlockEntity != null) {
-                            player.addWindow(chestBlockEntity.getInventory());
-                        }
-                        event.setCancelled();*/
-                        //player.addWindow(ItemManager.getOrCreateChestInventory(chest.level.getId(), chest.getVector3()));
-                        //event.setCancelled(); //CHEST2
-                    } else if (checkSpecialItemInteraction(player, item)) {
+                    if (!player.matchCurrent.getListenerAccess().onChestOpening(player, chest)) {
                         event.setCancelled();
                     }
                 } else if (checkSpecialItemInteraction(player, item)) {
