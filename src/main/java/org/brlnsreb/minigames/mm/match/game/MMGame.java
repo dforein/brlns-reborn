@@ -335,6 +335,8 @@ public class MMGame extends GameExpand implements GameTeam {
             } else {
                 sheriffKillsInnocent();
             }
+        } else {
+            voidDeath(victim.data.name);
         }
 
         roleCheckOnLeave(victim, deathLoc);
@@ -423,6 +425,10 @@ public class MMGame extends GameExpand implements GameTeam {
         } else {
             msgUtil.broadcastPresetPrefix("sheriff-friendly-fire");
         }
+    }
+
+    private void voidDeath(String victimName) {
+        msgUtil.broadcastPresetPrefix("void-death", new String[] { victimName });
     }
 
 
