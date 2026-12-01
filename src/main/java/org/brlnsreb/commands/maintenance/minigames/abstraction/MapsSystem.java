@@ -9,16 +9,20 @@ import java.util.stream.Collectors;
 import org.brlnsreb.BrlnsReb;
 import org.brlnsreb.core.levels.LevelManager;
 import org.brlnsreb.core.minigame.MinigameType;
+import org.brlnsreb.listeners.maintenance.MaintenanceBorderChunkListener;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.items.ItemManager;
 import org.brlnsreb.utils.level.Weather;
 import org.powernukkitx.Player;
 import org.powernukkitx.Server;
+import org.powernukkitx.block.BlockAir;
 import org.powernukkitx.form.window.CustomForm;
 import org.powernukkitx.form.window.ModalForm;
 import org.powernukkitx.form.window.SimpleForm;
 import org.powernukkitx.item.Item;
+import org.powernukkitx.level.Level;
+import org.powernukkitx.level.generator.object.BlockManager;
 import org.powernukkitx.math.Vector3;
 import org.powernukkitx.utils.Config;
 
@@ -410,6 +414,68 @@ public abstract class MapsSystem {
 
     protected List<String> getAllMaps() {
         return new ArrayList<>(maps.getSection("maps").getKeys(false));
+    }
+
+    protected void trimBorders(Player player, String mapId) {
+        player.sendMessage("§eStarting borders refinement...");
+
+        Level level = Server.getInstance().getLevelByName(YamlUtil.getStr("maps."+mapId+".world", maps));
+
+        Vector3 min = YamlUtil.parseVector3(YamlUtil.getStr("maps."+mapId+".min", maps));
+        Vector3 max = YamlUtil.parseVector3(YamlUtil.getStr("maps."+mapId+".max", maps));
+
+        int minBX = min.getFloorX();
+        int maxBX = max.getFloorX();
+        int minBZ = min.getFloorZ();
+        int maxBZ = max.getFloorZ();
+        int minBY = level.getMinHeight();
+        int maxBY = 192;
+
+        int startX = (minBX >> 4) - 2 << 4;
+        int endX   = (((maxBX >> 4) + 2) << 4) + 15;
+        int startZ = (minBZ >> 4) - 2 << 4;
+        int endZ   = (((maxBZ >> 4) + 2) << 4) + 15;
+
+        BlockManager blockManager = new BlockManager(level);
+
+        for (int cx = startX >> 4; cx <= endX >> 4; cx++) {
+            for (int cz = startZ >> 4; cz <= endZ >> 4; cz++) {
+                int chunkMinX = cx << 4;
+                int chunkMinZ = cz << 4;
+                int chunkMaxX = chunkMinX + 15;
+                int chunkMaxZ = chunkMinZ + 15;
+
+                if (chunkMinX >= minBX && chunkMaxX <= maxBX 
+                    && chunkMinZ >= minBZ && chunkMaxZ <= maxBZ) {
+                    continue;
+                }
+                
+                for (int x = chunkMinX; x <= chunkMaxX; x++) {
+                    for (int z = chunkMinZ; z <= chunkMaxZ; z++) {
+                        if (x >= minBX && x <= maxBX && z >= minBZ && z <= maxBZ) continue;
+                        
+                        for (int y = minBY; y < maxBY; y++) {
+                            blockManager.setBlockStateAt(x, y, z, BlockAir.STATE);
+                        }
+                    }
+                }
+                
+                blockManager.applySubChunkUpdate();
+            }
+        }
+
+        player.sendMessage("§aBorders refinement completed!");
+        player.sendMessage(
+            "§eCheck whether there are other chunks you would like to remove,"
+            + " in such case use §f/emptychunk §eto empty the chunk you're in."
+            + " When finished, tap on the §aFinish §eitem."
+        );
+
+        MaintenanceBorderChunkListener.addLevel(level, min, max);
+        player.teleport(level.getSafeSpawn());
+        player.setGamemode(Player.CREATIVE);
+        player.setFlying(true);
+        ItemManager.giveItem(player, 8, Item.LIME_DYE, "§aFinish", "finishTrimBorders");
     }
 
 }

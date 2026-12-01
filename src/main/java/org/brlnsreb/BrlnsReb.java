@@ -21,6 +21,7 @@ import java.util.Map.Entry;
 
 import org.brlnsreb.commands.BrlnsCommand;
 import org.brlnsreb.commands.maintenance.ToggleSaveCommand;
+import org.brlnsreb.commands.maintenance.minigames.EmptyChunk;
 import org.brlnsreb.commands.maintenance.minigames.MMMapsCommand;
 import org.brlnsreb.commands.maintenance.minigames.SWMapsCommand;
 import org.brlnsreb.commands.maintenance.physics.PhysicsCommand;
@@ -34,6 +35,7 @@ import org.brlnsreb.core.player.data.database.PlayerDataManager;
 import org.brlnsreb.listeners.general.PhysicsBlockUpdateListener;
 import org.brlnsreb.listeners.maintenance.MaintenanceInteractListener;
 import org.brlnsreb.listeners.maintenance.MaintenanceJoinListener;
+import org.brlnsreb.listeners.maintenance.MaintenanceBorderChunkListener;
 import org.brlnsreb.mainhub.MainHub;
 import org.brlnsreb.minigames.mm.match.game.entities.DeadBodyEntity;
 import org.brlnsreb.minigames.mm.match.game.entities.ThrownSwordEntity;
@@ -69,13 +71,15 @@ public class BrlnsReb extends PluginBase {
     );
 
     private static List<Class<? extends Command>> ALL_LEVELS_MAINTENANCE_COMMANDS = List.of(
+        EmptyChunk.class,
         MMMapsCommand.class,
         SWMapsCommand.class
     );
 
     private static final List<Class<? extends Listener>> ALL_LEVELS_MAINTENANCE_LISTENERS = List.of(
         MaintenanceJoinListener.class,
-        MaintenanceInteractListener.class
+        MaintenanceInteractListener.class,
+        MaintenanceBorderChunkListener.class
     );
     
     public static BrlnsReb instance;

@@ -101,6 +101,11 @@ public class MaintenanceInteractListener implements Listener {
             case "excludeVolumeIgnore" -> MMMapsSystem.goldMapperOperation(Operation.EXCLUDE_IGNORE, p, uuid);
             case "spawnsMappingDone" -> MMMapsSystem.finishMapping(p, uuid);
             case "spawnsMappingLeave" -> MMMapsSystem.leaveMapping(p, uuid);
+            case "finishTrimBorders" -> {
+                MaintenanceBorderChunkListener.removeLevel(p.level);
+                p.getInventory().clearAll();
+                p.sendMessage("§aFinished borders trimming!");
+            }
         }
     }
 

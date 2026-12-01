@@ -19,24 +19,25 @@ public class SWMapsSystem extends MapsSystem {
     @Override
     public void openForm(Player player) {
         SimpleForm form = createMapsForm();
-        form.addButton(" §6Chests mapping", p -> chestsMapping(p));
+        form.addButton(" §6Chests mapping and trim borders", p -> refinement(p));
         form.send(player);
     }
 
-    private void chestsMapping(Player player) {
-        SimpleForm form = new SimpleForm("Select " + mgt.nameTag.toUpperCase() + " map for chests mapping");
+    private void refinement(Player player) {
+        SimpleForm form = new SimpleForm("Select " + mgt.nameTag.toUpperCase() + " map for chest mapping and trim borders");
         List<String> mapList = getAllMaps();
 
         form.addButton("§6Go back", p -> openForm(p));
         for (String map : mapList) {
-            form.addButton(map, p -> startChestsMapping(p, map));
+            form.addButton(map, p -> startRefinement(p, map));
         }
 
         form.send(player);
     }
 
-    private void startChestsMapping(Player player, String mapId) {
+    private void startRefinement(Player player, String mapId) {
         ChestMapper.scanMapAndSave(player, mapId);
+        trimBorders(player, mapId);
     }
     
 }
