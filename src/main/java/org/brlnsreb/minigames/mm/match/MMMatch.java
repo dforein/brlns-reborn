@@ -7,7 +7,6 @@ import org.brlnsreb.core.minigame.match.game.Game;
 import org.brlnsreb.core.minigame.match.game.GameTeam;
 import org.brlnsreb.core.minigame.match.waitinglobby.WaitingLobby;
 import org.brlnsreb.minigames.mm.match.game.MMGame;
-import org.brlnsreb.minigames.mm.match.waitinglobby.MMWaitingLobby;
 import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.level.TimeOfDay;
 import org.brlnsreb.utils.level.Weather;

@@ -5,7 +5,6 @@ import org.brlnsreb.core.minigame.match.MatchExpand;
 import org.brlnsreb.core.minigame.match.game.Game;
 import org.brlnsreb.core.minigame.match.waitinglobby.WaitingLobby;
 import org.brlnsreb.minigames.sw.match.game.SWGame;
-import org.brlnsreb.minigames.sw.match.waitinglobby.SWWaitingLobby;
 import org.brlnsreb.utils.level.TimeOfDay;
 import org.brlnsreb.utils.level.Weather;
 

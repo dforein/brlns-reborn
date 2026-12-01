@@ -12,6 +12,7 @@ import org.brlnsreb.core.minigame.match.Match;
 import org.brlnsreb.core.minigame.match.waitinglobby.items.WaitingLobbyItemManager;
 import org.brlnsreb.core.minigame.match.waitinglobby.ui.WaitingLobbyBossBar;
 import org.brlnsreb.core.minigame.match.waitinglobby.ui.WaitingLobbyScoreboard;
+import org.brlnsreb.core.minigame.match.waitinglobby.ui.WaitingLobbyVotingForm;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.PlayerStateType;
 import org.brlnsreb.core.player.PlayerUtils;
@@ -56,6 +57,7 @@ public abstract class WaitingLobby extends Lobby {
     protected VotingSystem<String> mapVoting;
     protected VotingSystem<TimeOfDay> timeVoting = null;
     protected VotingSystem<Weather> weatherVoting = null;
+    protected WaitingLobbyVotingForm votingForm;
 
     protected String selectedMapId;
     protected TimeOfDay selectedTime = null;
@@ -103,8 +105,14 @@ public abstract class WaitingLobby extends Lobby {
         };
         BrlnsReb.getScheduler().scheduleRepeatingTask(updateUiTask, 10);
 
-        initVotingSystems();
-        requireVotingForm();
+        this.mapVoting = new VotingSystem<>();
+        if (minigame.mgt.timeVoted) {
+            this.timeVoting = new VotingSystem<>();
+        }
+        if (minigame.mgt.weatherVoted) {
+            this.weatherVoting = new VotingSystem<>();
+        }
+        this.votingForm = new WaitingLobbyVotingForm(this);
         prepareVoting();
     }
 
@@ -192,6 +200,13 @@ public abstract class WaitingLobby extends Lobby {
     //OVERRIDE if you need more voting options
     @Override
     public void onLeave(CustomPlayer player) {
+        if (timeVoting != null) {
+            timeVoting.removePlayerVote(player);
+        }
+        if (weatherVoting != null) {
+            weatherVoting.removePlayerVote(player);
+        }
+
         lastPlayerName = player.data.name;
         hasJoinedLast = true;
 
@@ -295,10 +310,6 @@ public abstract class WaitingLobby extends Lobby {
 
     //voting logic
 
-    protected abstract void initVotingSystems();
-    protected abstract void requireVotingForm();
-
-    //OVERRIDE if you need more voting options
     protected void prepareVoting() {
         if (mapVoting.getAvailableOptions() == null) {
             List<String> availableMapIds = mapSettings.getStringList("enabled-maps");
@@ -311,9 +322,16 @@ public abstract class WaitingLobby extends Lobby {
 
             mapVoting.setAvailableOptions(availableMapIds);
         }
+
+        if (timeVoting != null && timeVoting.getAvailableOptions() == null) {
+            timeVoting.setAvailableOptions(List.of(TimeOfDay.values()));
+        }
+
+        if (weatherVoting != null && weatherVoting.getAvailableOptions() == null) {
+            weatherVoting.setAvailableOptions(List.of(Weather.values()));
+        }
     }
 
-    //OVERRIDE if you need more voting options
     protected void finalizeVoting() {
         if (selectedMapId != null) return;
 
@@ -343,8 +361,19 @@ public abstract class WaitingLobby extends Lobby {
 
     //listeners access
 
-    public abstract boolean onSpecialItemUse(CustomPlayer player, Item item);
-    public abstract boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event);
+    public boolean onSpecialItemUse(CustomPlayer player, Item item) {
+        switch (item.getId()) {
+            case Item.NETHER_STAR -> {
+                votingForm.openForm(player);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) {
+        return true;
+    }
 
 
 

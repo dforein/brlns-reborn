@@ -1,13 +1,11 @@
-package org.brlnsreb.minigames.sw.match.waitinglobby.items;
-
-import org.brlnsreb.core.minigame.match.waitinglobby.items.WaitingLobbyItemManager;
+package org.brlnsreb.core.minigame.match.waitinglobby.items;
 
 import org.powernukkitx.Player;
 import org.powernukkitx.utils.Config;
 
-public class SWWaitingLobbyItemManager extends WaitingLobbyItemManager {
-    
-    public SWWaitingLobbyItemManager(Config config) {
+public class BasicWaitingLobbyItemManager extends WaitingLobbyItemManager {
+
+    public BasicWaitingLobbyItemManager(Config config) {
         super(config);
     }
 
@@ -28,5 +26,5 @@ public class SWWaitingLobbyItemManager extends WaitingLobbyItemManager {
     public void giveRulesBook(Player player) {
         giveItem(player, 1, createRulesBook());
     }
-
+    
 }

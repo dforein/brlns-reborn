@@ -14,8 +14,6 @@ public class SWMapsSystem extends MapsSystem {
         super(MinigameType.SKY_WARS);
     }
 
-    protected boolean isWeatherFixed() { return false; }
-
     @Override
     public void openForm(Player player) {
         SimpleForm form = createMapsForm();

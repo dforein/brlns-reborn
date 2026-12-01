@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-import org.brlnsreb.core.minigame.match.waitinglobby.WaitingLobby;
 import org.brlnsreb.utils.abstraction.FormAbstract;
 import org.brlnsreb.utils.messages.Messages;
 import org.powernukkitx.Player;
@@ -15,8 +14,8 @@ public abstract class VotingForm extends FormAbstract {
 
     protected Messages msgUtil;
 
-    public VotingForm(WaitingLobby waitingLobby) {
-        this.msgUtil = waitingLobby.getMsgUtil();
+    public VotingForm(Messages msgUtil) {
+        this.msgUtil = msgUtil;
     }
 
     public void openForm(Player player) {

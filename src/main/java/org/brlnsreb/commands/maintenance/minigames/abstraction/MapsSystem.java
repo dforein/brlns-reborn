@@ -33,7 +33,6 @@ public abstract class MapsSystem {
 
     protected final MinigameType mgt;
     protected final Config maps;
-    protected final boolean isWeatherFixed;
 
     public static final ConcurrentHashMap<UUID, Pair<Vector3, Vector3>> minMaxMap = new ConcurrentHashMap<>();
     public static final ConcurrentHashMap<UUID, ArrayList<Vector3>> spawnsMap = new ConcurrentHashMap<>();
@@ -52,10 +51,7 @@ public abstract class MapsSystem {
             5*60*20, 5*60*20
         );
 
-        isWeatherFixed = isWeatherFixed();
     }
-
-    protected abstract boolean isWeatherFixed();
 
     private void removeOfflinePlayers(ConcurrentHashMap<UUID, ? extends Object> hashMap) {
         hashMap.keySet().removeIf(uuid -> Server.getInstance().getPlayer(uuid).isEmpty());
@@ -185,7 +181,7 @@ public abstract class MapsSystem {
         form.addInput("§lName§r §7the actual name displayed to players", "e.g. The Grand Hotel");
         form.addInput("§lWorld§r §7the folder name of the world", "e.g. the_grand_hotel or mapId");
         form.addToggle("§lNight vision§r", true);
-        if (isWeatherFixed) form.addDropdown("§lWeather§r", Weather.getStringList());
+        if (!mgt.weatherVoted) form.addDropdown("§lWeather§r", Weather.getStringList());
         form.addInput("§lBuilders§r §7divided by commas\n(NO unnecessary spaces for commas)", "e.g. Alice,Bob Bobby,Chloe_rine");
         form.addInput("§lBuilders team§r", "e.g. @BrokenLens BuildTeam");
         form.addToggle("§lEnable map§r", true);
@@ -217,7 +213,7 @@ public abstract class MapsSystem {
             maps.set(path + "min", Math.min(min.x, max.x)+" "+Math.min(min.y, max.y)+" "+Math.min(min.z, max.z));
             maps.set(path + "max", Math.max(max.x, min.x)+" "+Math.max(max.y, min.y)+" "+Math.max(max.z, min.z));
             maps.set(path + "night-vision", response.getToggleResponse(i++));
-            if (isWeatherFixed) maps.set(path + "weather", response.getDropdownResponse(i++).elementText());
+            if (!mgt.weatherVoted) maps.set(path + "weather", response.getDropdownResponse(i++).elementText());
             maps.set(path + "builders", response.getInputResponse(i++).split(","));
             maps.set(path + "builders-team", response.getInputResponse(i++));
             maps.set(path + "spawns", spawns);
@@ -337,7 +333,7 @@ public abstract class MapsSystem {
             max.getFloorX()+" "+max.getFloorY()+" "+max.getFloorZ()
         );
         form.addToggle("§lNight vision§r", maps.getBoolean(path + "night-vision"));
-        if (isWeatherFixed) {
+        if (!mgt.weatherVoted) {
             form.addDropdown(
                 "§lWeather§r", 
                 Weather.getStringList(), 
@@ -402,7 +398,7 @@ public abstract class MapsSystem {
             maps.set(path_ + "min", minStr);
             maps.set(path_ + "max", maxStr);
             maps.set(path_ + "night-vision", response.getToggleResponse(i++));
-            if (isWeatherFixed) maps.set(path_ + "weather", response.getDropdownResponse(i++).elementText());
+            if (!mgt.weatherVoted) maps.set(path_ + "weather", response.getDropdownResponse(i++).elementText());
             maps.set(path_ + "builders", response.getInputResponse(i++).split(","));
             maps.set(path_ + "builders-team", response.getInputResponse(i++));
             maps.save();
