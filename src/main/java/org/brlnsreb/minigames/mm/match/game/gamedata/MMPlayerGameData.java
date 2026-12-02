@@ -42,9 +42,9 @@ public class MMPlayerGameData extends PlayerGameData {
 
     public static void retrieveConfigData(Config config) {
         for (MMEvent event : MMEvent.values()) {
-            int expPrize = config.getInt("game.exp." + event.yamlName, -1);
+            int expPrize = config.getInt("game.exp." + event.yamlName, 0);
             if (expPrize > 0) expPrizes.put(event, expPrize);
-            int coinsPrize = config.getInt("game.coins." + event.yamlName, -1);
+            int coinsPrize = config.getInt("game.coins." + event.yamlName, 0);
             if (coinsPrize > 0) coinsPrizes.put(event, coinsPrize);
         }
     }
