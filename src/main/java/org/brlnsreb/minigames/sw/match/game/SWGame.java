@@ -21,7 +21,6 @@ import org.brlnsreb.minigames.sw.match.game.items.SWItemManager;
 import org.brlnsreb.minigames.sw.match.game.listeners.SWListenerAccess;
 import org.brlnsreb.minigames.sw.match.game.systems.ChestMapper;
 import org.brlnsreb.minigames.sw.match.game.ui.SWScoreboard;
-import org.brlnsreb.utils.SimpleSpectatorForm;
 import org.brlnsreb.utils.TimerSystem;
 import org.brlnsreb.utils.level.TimeOfDay;
 import org.brlnsreb.utils.level.Weather;
@@ -37,10 +36,9 @@ import org.powernukkitx.scheduler.Task;
 
 public class SWGame extends GameExpand {
 
-    private final Map<CustomPlayer, SWPlayerGameData> gameDataMap;
+    private final Map<CustomPlayer, SWPlayerGameData> gameDataMap = new HashMap<>();
 
     private final SWScoreboard scoreboard;
-    private final SimpleSpectatorForm spectatorForm;
 
     private Task updateUiTask;
 
@@ -49,10 +47,7 @@ public class SWGame extends GameExpand {
     public SWGame(MatchExpand match, String mapId, TimeOfDay time, Weather weather) {
         super(match, mapId, time, weather);
 
-        this.gameDataMap = new HashMap<>();
-
         this.scoreboard = new SWScoreboard(this);
-        this.spectatorForm = new SimpleSpectatorForm(this);
 
         Set<Vector3> chestPositions = ChestMapper.loadOrGet(mapId);
         if (chestPositions != null) {
@@ -332,6 +327,5 @@ public class SWGame extends GameExpand {
 
     public void removeGameData(Player player) { gameDataMap.remove(player); }
     public SWPlayerGameData getGameData(Player player) { return gameDataMap.get(player); }
-    public SimpleSpectatorForm getSpectatorForm() { return spectatorForm; }
 
 }

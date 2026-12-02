@@ -6,6 +6,7 @@ import org.brlnsreb.minigames.mm.match.game.MMGame;
 import org.brlnsreb.minigames.mm.match.game.entities.ThrownSwordEntity;
 import org.brlnsreb.minigames.mm.match.game.gamedata.MMPlayerGameData;
 import org.brlnsreb.minigames.mm.match.game.gamedata.MMRole;
+import org.brlnsreb.minigames.mm.match.game.ui.MMSpectatorForm;
 import org.brlnsreb.utils.Cooldowns;
 import org.powernukkitx.block.BlockChest;
 import org.powernukkitx.entity.item.EntityItem;
@@ -33,13 +34,15 @@ public class MMListenerAccess extends ListenerAccess {
         "me"
     };
 
-    private final MMGame game;
-
     private static float damageMultiplier;
+
+    private final MMGame game;
+    private final MMSpectatorForm spectatorForm;
 
     public MMListenerAccess(MMGame game) {
         super(game);
         this.game = game;
+        this.spectatorForm = new MMSpectatorForm(game);
 
         damageMultiplier = (float) this.game.getConfig().getDouble("game.murderer-damage-multiplier");
     }
@@ -64,8 +67,8 @@ public class MMListenerAccess extends ListenerAccess {
             case Item.YELLOW_DYE -> game.newSheriff(player, true);
             
             //spectator
-            case Item.COMPASS    -> game.getSpectatorForm().openSpectateForm(player);
-            case Item.CLOCK      -> game.getSpectatorForm().openActionsForm(player);
+            case Item.COMPASS    -> spectatorForm.openSpectateForm(player);
+            case Item.CLOCK      -> spectatorForm.openActionsForm(player);
             default -> { return false; }
         }
 

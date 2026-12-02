@@ -8,6 +8,7 @@ import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.minigames.sw.match.game.SWGame;
 import org.brlnsreb.minigames.sw.match.game.items.SWItemManager;
 import org.brlnsreb.utils.Cooldowns;
+import org.brlnsreb.utils.SimpleSpectatorForm;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.messages.ChatMsgs;
@@ -31,8 +32,6 @@ import org.powernukkitx.item.ItemFood;
 
 public class SWListenerAccess extends ListenerAccess {
 
-    private final SWGame game;
-
     private static final Object COMBAT_COOLDOWN_KEY = new Object();
     private static final long COMBAT_COOLDOWN_MS = 10 * 1000;
 
@@ -47,9 +46,13 @@ public class SWListenerAccess extends ListenerAccess {
 
     private static float weaponDamageFactor;
 
+    private final SWGame game;
+    private final SimpleSpectatorForm spectatorForm;
+
     public SWListenerAccess(SWGame game) {
         super(game);
         this.game = game;
+        this.spectatorForm = new SimpleSpectatorForm(game);
 
         weaponDamageFactor = (float) Configs.getGlobalConfig().getDouble("match.game.weapon-damage-factor");
     }
@@ -64,8 +67,8 @@ public class SWListenerAccess extends ListenerAccess {
                 return false;
             }
             switch (item.getId()) {
-                case Item.COMPASS -> game.getSpectatorForm().openSpectateForm(player);
-                case Item.CLOCK   -> game.getSpectatorForm().openActionsForm(player);
+                case Item.COMPASS -> spectatorForm.openSpectateForm(player);
+                case Item.CLOCK   -> spectatorForm.openActionsForm(player);
                 default -> { return false; }
             }
         }
