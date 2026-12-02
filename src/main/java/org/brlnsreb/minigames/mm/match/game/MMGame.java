@@ -299,6 +299,67 @@ public class MMGame extends GameExpand implements GameTeam {
         }
     }
 
+
+    //features
+
+    public boolean collectGold(CustomPlayer player) {
+        MMPlayerGameData gameData = getGameData(player);
+        if (gameData.role != MMRole.INNOCENT) return false;
+
+        gameData.gold++;
+        gameData.addExp(MMEvent.GOLD);
+
+        msgUtil.sendPresetMessagePrefix(player, "gold-collected");
+        return true;
+    }
+
+    public CustomPlayer shoot(CustomPlayer shooter) {
+        return raycast.shoot(shooter);
+    }
+
+    public void useFlash(CustomPlayer player) {
+        MMPlayerGameData gameData = gameDataMap.get(player);
+        if (gameData.flashUsed) return;
+
+        gameData.flashUsed = true;
+        items.useFlash(player, scheduler);
+    }
+
+    public void throwSword(CustomPlayer player) {
+        if (!projectile.throwSword(player)) {
+            int cooldown = projectile.getCooldownSeconds(player);
+            if (cooldown < 0) cooldown = 0; 
+            msgUtil.sendPresetMessagePrefix(player, "sword-cooldown", new Integer[] { cooldown });
+        }
+    }
+
+    public boolean newSheriff(CustomPlayer player, boolean checkGold) {
+        if (!this.isInGame()) return false;
+        if (player == murderer || player == sheriff) return false;
+        MMPlayerGameData gameData = gameDataMap.get(player);
+
+        if (checkGold && !gameData.hasEnoughGoldForSheriff()) {
+            msgUtil.sendPresetMessagePrefix(player, "not-enough-gold", new Integer[] { gameData.gold });
+            return false;
+        }
+
+        synchronized (lock) {
+            if (isSheriffAlive()) return true;
+            sheriff = player;
+        }
+        
+        setRole(sheriff, MMRole.SHERIFF);
+        
+        death.cleanupSheriffHoe();
+        items.removeYellowDye();
+
+        bossBar.updateGameBossBars();
+        scoreboard.updateGameScoreboards();
+
+        msgUtil.broadcastPresetPrefix("new-sheriff-chosen");
+        return true;
+    }
+
     
     //death
 
@@ -426,67 +487,6 @@ public class MMGame extends GameExpand implements GameTeam {
 
     private void voidDeath(String victimName) {
         msgUtil.broadcastPresetPrefix("void-death", new String[] { victimName });
-    }
-
-
-    //features
-
-    public boolean collectGold(CustomPlayer player) {
-        MMPlayerGameData gameData = getGameData(player);
-        if (gameData.role != MMRole.INNOCENT) return false;
-
-        gameData.gold++;
-        gameData.addExp(MMEvent.GOLD);
-
-        msgUtil.sendPresetMessagePrefix(player, "gold-collected");
-        return true;
-    }
-
-    public CustomPlayer shoot(CustomPlayer shooter) {
-        return raycast.shoot(shooter);
-    }
-
-    public void useFlash(CustomPlayer player) {
-        MMPlayerGameData gameData = gameDataMap.get(player);
-        if (gameData.flashUsed) return;
-
-        gameData.flashUsed = true;
-        items.useFlash(player, scheduler);
-    }
-
-    public void throwSword(CustomPlayer player) {
-        if (!projectile.throwSword(player)) {
-            int cooldown = projectile.getCooldownSeconds(player);
-            if (cooldown < 0) cooldown = 0; 
-            msgUtil.sendPresetMessagePrefix(player, "sword-cooldown", new Integer[] { cooldown });
-        }
-    }
-
-    public boolean newSheriff(CustomPlayer player, boolean checkGold) {
-        if (!this.isInGame()) return false;
-        if (player == murderer || player == sheriff) return false;
-        MMPlayerGameData gameData = gameDataMap.get(player);
-
-        if (checkGold && !gameData.hasEnoughGoldForSheriff()) {
-            msgUtil.sendPresetMessagePrefix(player, "not-enough-gold", new Integer[] { gameData.gold });
-            return false;
-        }
-
-        synchronized (lock) {
-            if (isSheriffAlive()) return true;
-            sheriff = player;
-        }
-        
-        setRole(sheriff, MMRole.SHERIFF);
-        
-        death.cleanupSheriffHoe();
-        items.removeYellowDye();
-
-        bossBar.updateGameBossBars();
-        scoreboard.updateGameScoreboards();
-
-        msgUtil.broadcastPresetPrefix("new-sheriff-chosen");
-        return true;
     }
 
 

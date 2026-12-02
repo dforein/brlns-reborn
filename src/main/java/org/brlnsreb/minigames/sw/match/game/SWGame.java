@@ -162,6 +162,24 @@ public class SWGame extends GameExpand {
         };
         scheduler.scheduleRepeatingTask(updateUiTask, config.getInt("game.ui-update-ticks"));
     }
+
+
+    //features
+
+    public void updateNameTag(CustomPlayer player) {
+        if (!players.contains(player)) return;
+
+        int health = (int) (player.getHealthCurrent() * 5);     //max health: 20 * 5 = 100
+
+        String healthColor;
+        if (health <= 25)       healthColor = "§c";
+        else if (health <= 50)  healthColor = "§6";
+        else                    healthColor = "§a";
+
+        String updated = "§l§e" + player.data.name + " §dL§7| §r" + healthColor + health;
+        player.setNameTag(updated);
+        player.ingameChatNameTag = " " + updated;
+    }
     
     
     //death
@@ -269,24 +287,6 @@ public class SWGame extends GameExpand {
             new Integer[] { SWPlayerGameData.getExpPrize(event) }
         );
     }
-
-
-    //features
-
-    public void updateNameTag(CustomPlayer player) {
-        if (!players.contains(player)) return;
-
-        int health = (int) (player.getHealthCurrent() * 5);     //max health: 20 * 5 = 100
-
-        String healthColor;
-        if (health <= 25)       healthColor = "§c";
-        else if (health <= 50)  healthColor = "§6";
-        else                    healthColor = "§a";
-
-        String updated = "§l§e" + player.data.name + " §dL§7| §r" + healthColor + health;
-        player.setNameTag(updated);
-        player.ingameChatNameTag = " " + updated;
-    }
     
 
     //check win conditions
@@ -311,6 +311,9 @@ public class SWGame extends GameExpand {
     //ending
 
     public void endGame() {
+        for (CustomPlayer p : players) {
+            getGameData(p).incrementStat(StatType.WINS);
+        }
         stopGame();
     }
 

@@ -239,14 +239,14 @@ public abstract class Game {
 
     protected void onGameEnding() {
         state.current = MatchStateType.ENDING;
+
+        endGame();
         
         for (CustomPlayer p : players) {
             p.setAttackVars(DamageMode.INVULNERABLE, false, false);
             getGameData(p).incrementStat(StatType.MATCHES_PLAYED);
             prepareAndSaveData(p);
         }
-        
-        endGame();
 
         scheduler.scheduleDelayedTask(() -> {
             match.onEnding();
