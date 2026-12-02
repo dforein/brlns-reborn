@@ -12,7 +12,6 @@ import org.brlnsreb.core.player.PlayerStateType;
 import org.brlnsreb.mainhub.MainHub;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.config.YamlUtil;
-import org.brlnsreb.utils.messages.ChatMsgs;
 import org.powernukkitx.Player;
 import org.powernukkitx.level.Location;
 import org.powernukkitx.scheduler.Task;
@@ -39,12 +38,12 @@ public class DeathLobby extends Lobby {
         spawnNpc(
             "spectate",
             player -> {
-                if (match.closed) {
-                    player.sendMessage(ChatMsgs.ERROR_PFX + "The match has already ended! You can return to lobby or join a new match.");
-                    return;
-                }
                 onLeave(player);
-                match.onJoinAsSpectator(player);
+                if (!match.closed) {
+                    match.onJoinAsSpectator(player);
+                } else {
+                    minigame.onLobbyJoin(player);
+                }
             }
         );
 
