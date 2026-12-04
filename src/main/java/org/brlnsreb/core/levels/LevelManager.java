@@ -40,7 +40,6 @@ public class LevelManager {
     };
 
     private static final GameRule[] ENABLED_GAME_RULES = {
-        GameRule.DO_LIMITED_CRAFTING,
         GameRule.COMMAND_BLOCKS_ENABLED,
         GameRule.SEND_COMMAND_FEEDBACK,
         GameRule.DO_IMMEDIATE_RESPAWN,
@@ -49,6 +48,7 @@ public class LevelManager {
 
     private static final GameRule[] DISABLED_GAME_RULES = {
         GameRule.NATURAL_REGENERATION,
+        GameRule.DO_LIMITED_CRAFTING,
         GameRule.DO_DAYLIGHT_CYCLE,
         GameRule.DO_INSOMNIA,
         GameRule.DO_MOB_SPAWNING,
@@ -93,7 +93,7 @@ public class LevelManager {
             gameRules.setGameRule(GameRule.LOCATOR_BAR, true);
         }
 
-        Config mainHubConfig = Configs.getConfig("main_hub/config.yml");
+        Config mainHubConfig = Configs.getConfig("_main_hub/config.yml");
         server.setDefaultLevel(
             server.getLevelByName(mainHubConfig.getString("world"))
         );
