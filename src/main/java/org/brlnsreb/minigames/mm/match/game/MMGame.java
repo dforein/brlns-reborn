@@ -194,7 +194,7 @@ public class MMGame extends GameExpand implements GameTeam {
 
     protected boolean showStartingMessage() { return true; }
 
-    protected void updatePregameScoreboards(String formattedTime) {
+    protected void updatePregameUi(int secondsCountdown, int secondsRemaining, String formattedTime) {
         scoreboard.updatePregame(players, formattedTime);
         scoreboard.updatePregame(spectators, formattedTime);
     }

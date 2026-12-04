@@ -23,10 +23,7 @@ import org.powernukkitx.event.block.BlockBreakEvent;
 import org.powernukkitx.event.entity.EntityDamageByEntityEvent;
 import org.powernukkitx.event.entity.EntityDamageEvent;
 import org.powernukkitx.event.entity.EntityDamageEvent.DamageCause;
-import org.powernukkitx.event.player.PlayerChatEvent;
-import org.powernukkitx.event.player.PlayerCommandPreprocessEvent;
 import org.powernukkitx.event.player.PlayerDropItemEvent;
-import org.powernukkitx.event.player.PlayerItemHeldEvent;
 import org.powernukkitx.item.Item;
 import org.powernukkitx.item.ItemFood;
 
@@ -88,7 +85,6 @@ public class SWListenerAccess extends ListenerAccess {
     }
 
     public boolean onItemPickup(CustomPlayer player, EntityItem itemEntity) { return true; }
-    public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) { return true; }
     public boolean onItemDrop(CustomPlayer player, PlayerDropItemEvent event) { return true; }
 
     public void onPlayerDamage(CustomPlayer player, EntityDamageEvent event) {
@@ -178,8 +174,5 @@ public class SWListenerAccess extends ListenerAccess {
 
         player.sendActionBar(YamlUtil.getStr(message, game.getMessages()));
     }
-
-    public boolean onChat(CustomPlayer player, PlayerChatEvent event) { return true; }
-    public boolean onCommandPreprocess(CustomPlayer player, PlayerCommandPreprocessEvent event) { return true; }
 
 }

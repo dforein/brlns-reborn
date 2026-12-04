@@ -87,7 +87,7 @@ public class DatabaseManager {
 
 
     public DatabaseManager() {
-        config = Configs.getConfig("global/database.yml");
+        config = Configs.getConfig("_global/database.yml");
         enabled = initConnectionPool();
     }
 

@@ -11,11 +11,11 @@ public class Configs {
     private static final HashMap<String, Config> configMap = new HashMap<>();
 
     public static Config getGlobalConfig() {
-        return getConfig("global/config.yml");
+        return getConfig("_global/config.yml");
     }
 
     public static Config getGlobalMessages() {
-        return getConfig("global/messages.yml");
+        return getConfig("_global/messages.yml");
     }
 
     public static Config getConfig(String filePath) {
@@ -34,7 +34,7 @@ public class Configs {
     }
 
     public static void checkVersionAndUpdate() {
-
+        //TODO
     }
 
 }

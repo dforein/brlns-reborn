@@ -1,0 +1,64 @@
+settings:
+  min-players: 2
+  max-players: 24
+  physics-enabled: false
+
+lobby:
+  world: bp__lobby
+  spawn-pos: 2431 32 2399
+  spawn-yaw: 0
+  npcs:
+    join:
+      pos: 2432 32 2412
+      text1: '&l&cQuickPlay'
+      text2: '&dJoin: &a%s%d &e%d&7/&e%d'
+      default-yaw: 180
+      skin-file: _global/skins/minigame-lobby-join.png
+    back-to-hub:
+      pos: 2427 32 2418
+      text1: '&l&6Back To Hub'
+      text2: '&d%d &eplaying'
+      default-yaw: 90
+      skin-file: _global/skins/minigame-lobby-back-to-hub.png
+  holograms:
+    main:
+      pos: 2450 34 2406
+
+game:
+  check-players-at-game-start: true
+  pregame-countdown-seconds: 10
+  round-seconds: 10
+  removed-blocks-seconds: 5
+  ending-duration: 10
+  exp:
+    round: 50
+  coins:
+    round: 13
+
+waiting-lobby:
+  world: bp__waitinglobby
+  spawn-pos: 2431 32 2403
+  spawn-yaw: 0
+  npcs:
+    leave:
+      pos: 2429 32 2401
+      text1: '&l&eReturn To Lobby'
+      default-yaw: -45
+      skin-file: _global/skins/waiting-lobby-return-to-lobby.png
+  items:
+    rules-book:
+      name: '&o&l&fRules &r&7- Hold / Right Click'
+      title: Block Party Rules
+      author: '@DS35'
+      content:
+      - |-
+        &lHow to play &6Block&cParty&r&l!
+
+        &r&8In every round, a wool color will be chosen and shown to you. 
+        Make sure to stay on a block with that color, or else you will fall! The last one alive wins!
+      - |-
+        &lRules !
+
+        &r&8- Don't hack (flying, etc) please. You are mature enough to avoid that.
+        &r&8- Don't be toxic. Remember the big Watcher is watching you.
+        &r&8Have fun and dance!

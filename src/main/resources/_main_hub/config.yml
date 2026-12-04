@@ -7,19 +7,25 @@ npcs:
     pos: 2415 37.5 2441
     text1: '&l&eR&aa&dn&6d&bo&cm &eG&aa&dm&6e'
     default-yaw: 135
-    skin-file: main_hub/skins/random-game.png
+    skin-file: _main_hub/skins/random-game.png
   mm:
     pos: 2387 38 2431
     text1: '&l&aMurder&2Mystery'
     text2: '&d%d &eplaying'
     default-yaw: -90
-    skin-file: main_hub/skins/mm.png
+    skin-file: _main_hub/skins/mm.png
   sw:
     pos: 2383 38 2435
     text1: '&l&aSky&eWars'
     text2: '&d%d &eplaying'
     default-yaw: -90
-    skin-file: main_hub/skins/sw.png
+    skin-file: _main_hub/skins/sw.png
+  bp:
+    pos: 2383 38 2427
+    text1: '&l&6Block&cParty'
+    text2: '&d%d &eplaying'
+    default-yaw: -90
+    skin-file: _main_hub/skins/bp.png
 holograms:
   frontal:
     pos: 2408 37 2431

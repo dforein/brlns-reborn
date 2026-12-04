@@ -21,6 +21,7 @@ import java.util.Map.Entry;
 
 import org.brlnsreb.commands.BrlnsCommand;
 import org.brlnsreb.commands.maintenance.ToggleSaveCommand;
+import org.brlnsreb.commands.maintenance.minigames.BPMapsCommand;
 import org.brlnsreb.commands.maintenance.minigames.EmptyChunk;
 import org.brlnsreb.commands.maintenance.minigames.MMMapsCommand;
 import org.brlnsreb.commands.maintenance.minigames.SWMapsCommand;
@@ -54,11 +55,11 @@ public class BrlnsReb extends PluginBase {
 
     private static final String[] RESOURCES = {
         "maintenance.yml",
-        "global/config.yml",
-        "global/database.yml",
-        "global/messages.yml",
-        "main_hub/config.yml",
-        "main_hub/messages.yml"
+        "_global/config.yml",
+        "_global/database.yml",
+        "_global/messages.yml",
+        "_main_hub/config.yml",
+        "_main_hub/messages.yml"
     };
 
     private static final List<Class<? extends Listener>> ALWAYS_ACTIVE_LISTENERS = List.of(
@@ -73,7 +74,8 @@ public class BrlnsReb extends PluginBase {
     private static List<Class<? extends Command>> ALL_LEVELS_MAINTENANCE_COMMANDS = List.of(
         EmptyChunk.class,
         MMMapsCommand.class,
-        SWMapsCommand.class
+        SWMapsCommand.class,
+        BPMapsCommand.class
     );
 
     private static final List<Class<? extends Listener>> ALL_LEVELS_MAINTENANCE_LISTENERS = List.of(

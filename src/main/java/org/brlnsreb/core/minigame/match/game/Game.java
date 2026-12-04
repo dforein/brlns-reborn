@@ -199,10 +199,11 @@ public abstract class Game {
 
         timer = new TimerSystem();
         timer.start(secondsCountdown, () -> {
-            updatePregameScoreboards(timer.getFormattedTime());
-
             int secondsRemaining = timer.getSecondsRemaining();
-            if (secondsRemaining <= 3) {
+            
+            updatePregameUi(secondsCountdown, secondsRemaining, timer.getFormattedTime());
+
+            if (secondsRemaining <= 3 && secondsRemaining > 0) {
                 char color = switch (secondsRemaining) {
                     case 3  -> 'e';
                     case 2  -> '6';
@@ -218,7 +219,7 @@ public abstract class Game {
         }, this::onGameStart);
     }
 
-    protected abstract void updatePregameScoreboards(String formattedTime);
+    protected abstract void updatePregameUi(int secondsCountdown, int secondsRemaining, String formattedTime);
 
 
     //ingame

@@ -21,7 +21,7 @@ import org.powernukkitx.item.Item;
 import org.powernukkitx.item.ItemFood;
 import org.powernukkitx.nbt.tag.CompoundTag;
 
-public abstract class ListenerAccess {
+public class ListenerAccess {
 
     protected static final String SPECIAL_ITEMS_COOLDOWN_KEY = ItemManager.SPECIAL_ITEMS_COOLDOWN_KEY;
     protected static final long SPECIAL_ITEMS_COOLDOWN_MS = ItemManager.SPECIAL_ITEMS_COOLDOWN_MS;
@@ -36,18 +36,18 @@ public abstract class ListenerAccess {
         this.spectators = game.getSpectators();
     }
     
-    public abstract boolean onSpecialItemUse(CustomPlayer player, Item item);
-    public abstract boolean onChestOpening(CustomPlayer player, BlockChest chest);
-    public abstract boolean onItemPickup(CustomPlayer player, EntityItem itemEntity);
-    public abstract boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event);
-    public abstract boolean onItemDrop(CustomPlayer player, PlayerDropItemEvent event);
-    public abstract void onPlayerDamage(CustomPlayer player, EntityDamageEvent event);
+    public boolean onSpecialItemUse(CustomPlayer player, Item item) { return false; }
+    public boolean onChestOpening(CustomPlayer player, BlockChest chest) { return false; }
+    public boolean onItemPickup(CustomPlayer player, EntityItem itemEntity) { return false; }
+    public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) { return true; }
+    public boolean onItemDrop(CustomPlayer player, PlayerDropItemEvent event) { return false; }
+    public void onPlayerDamage(CustomPlayer player, EntityDamageEvent event) {}
     public void onRegainHealth(CustomPlayer player) {}
-    public abstract void onBlockBreak(CustomPlayer player, BlockBreakEvent event);
+    public void onBlockBreak(CustomPlayer player, BlockBreakEvent event) { event.setCancelled(); }
     public void onBlockBreakStart(CustomPlayer player, Block pos) {}
     public void onProjectileHit(CustomPlayer player, ProjectileHitEvent event) {}
-    public abstract boolean onChat(CustomPlayer player, PlayerChatEvent event);
-    public abstract boolean onCommandPreprocess(CustomPlayer player, PlayerCommandPreprocessEvent event);
+    public boolean onChat(CustomPlayer player, PlayerChatEvent event) { return true; }
+    public boolean onCommandPreprocess(CustomPlayer player, PlayerCommandPreprocessEvent event) { return true; }
 
     protected boolean useFood(CustomPlayer player, ItemFood item) {
         PlayerUtils.scheduleFoodReset(player);

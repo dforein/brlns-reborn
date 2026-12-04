@@ -220,10 +220,10 @@ public class MainHub extends Lobby {
     }
 
     public Config getConfig() { 
-        return Configs.getConfig("main_hub/config.yml");
+        return Configs.getConfig("_main_hub/config.yml");
     }
     public Config getMessages() {
-        return Configs.getConfig("main_hub/messages.yml");
+        return Configs.getConfig("_main_hub/messages.yml");
     }
     public String requireConfigPath() { return ""; }
     

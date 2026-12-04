@@ -20,13 +20,13 @@ lobby:
       text1: '&l&cQuickPlay'
       text2: '&dJoin: &a%s%d &e%d&7/&e%d'
       default-yaw: 135
-      skin-file: global/skins/minigame-lobby-join.png
+      skin-file: _global/skins/minigame-lobby-join.png
     back-to-hub:
       pos: 2379 46 2424
       text1: '&l&6Back To Hub'
       text2: '&d%d &eplaying'
       default-yaw: 90
-      skin-file: global/skins/minigame-lobby-back-to-hub.png
+      skin-file: _global/skins/minigame-lobby-back-to-hub.png
   holograms:
     main:
       pos: 2363 49 2405
@@ -58,7 +58,7 @@ waiting-lobby:
       pos: 2410 32 2404
       text1: '&l&eReturn To Lobby'
       default-yaw: -45
-      skin-file: global/skins/waiting-lobby-return-to-lobby.png
+      skin-file: _global/skins/waiting-lobby-return-to-lobby.png
   items:
     rules-book:
       name: '&o&l&fRules &r&7- Hold / Right Click'

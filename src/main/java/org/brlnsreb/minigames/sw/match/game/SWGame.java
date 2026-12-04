@@ -126,7 +126,7 @@ public class SWGame extends GameExpand {
 
     protected boolean showStartingMessage() { return false; }
 
-    protected void updatePregameScoreboards(String formattedTime) {
+    protected void updatePregameUi(int secondsCountdown, int secondsRemaining, String formattedTime) {
         scoreboard.updateGameScoreboards(formattedTime);
     }
 
