@@ -238,12 +238,21 @@ public class CustomPlayer extends Player {
     public boolean attack(EntityDamageEvent source) {
         if (source.getCause() == DamageCause.VOID) {
             source.setDamage(10000.0f);
-            return checkAndAttack(source);
         }
 
         switch (this.damageMode) {
             case INVULNERABLE:
                 if (this.attackEvent) Server.getInstance().getPluginManager().callEvent(source);
+                if (source.getCause() == DamageCause.VOID) {
+                    switch (state) {
+                        case LOBBY, WAITING_LOBBY, DEATH_LOBBY -> {
+                            Lobby lobby = lobbyCurrent.get();
+                            if (lobby == null) break;
+                            lobbyCurrent.get().teleportToSpawn(this);
+                        }
+                        default -> {}
+                    }
+                }
                 //in the other cases, it's always called when super.attack is called
                 break;
 
