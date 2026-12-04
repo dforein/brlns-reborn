@@ -190,6 +190,7 @@ public abstract class Lobby {
         String configPath = configPath() + "npcs." + npcId + ".";
         
         npc.teleport(getPosCentered(customConfig, configPath));
+        npc.onTeleport();
         npc.setDefaultPose(customConfig.getDouble(configPath + "default-yaw"));
         npc.updateTitle(customConfig.getString(configPath + "text1"));
         if (setFixedSubtitle) npc.updateSubtitle(customConfig.getString(configPath + "text2"));

@@ -99,6 +99,15 @@ public class NPCEntity extends EntityHuman implements CustomEntity {
         return text;
     }
 
+    public void onTeleport() {
+        if (text1 != null) {
+            text1.teleport(this.add(0, 1.5 + verticalOffset1));
+        }
+        if (text2 != null) {
+            text2.teleport(this.add(0, 1.5 + verticalOffset2));
+        }
+    }
+
     @Override
     public boolean onUpdate(int currentTick) {
         if (this.closed) return false;
