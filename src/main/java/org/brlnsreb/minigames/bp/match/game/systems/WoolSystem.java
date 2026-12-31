@@ -12,7 +12,8 @@ import org.powernukkitx.utils.DyeColor;
 
 public class WoolSystem {
 
-    private static final double probability = 0.17;
+    private static final double probability = 0.09;
+    private static final int minBlocks = 3;
 
     private static final DyeColor[] COLORS = {
         DyeColor.BLACK, DyeColor.BLUE, DyeColor.BROWN, DyeColor.CYAN,
@@ -39,14 +40,16 @@ public class WoolSystem {
     public DyeColor chooseAndSetColor(int rounds) {
         int choosenIndex = ThreadLocalRandom.current().nextInt(0, COLORS.length);
         choosen = COLORS[choosenIndex];
-        double roundFactor = Math.exp(-0.09 * (rounds - 1));
+        double roundFactor = Math.exp(-0.1 * (rounds - 1));
 
+        int choosenBlocks = 0;
         for (int x = (int) map.min.x; x <= map.max.x; x++) {
             for (int z = (int) map.min.z; z <= map.max.z; z++) {
                 double extraction = ThreadLocalRandom.current().nextDouble();
                 Block woolBlock;
                 if (extraction <= probability * roundFactor) {
                     woolBlock = WOOLS.get(choosen);
+                    choosenBlocks++;
                 } else {
                     int i = ThreadLocalRandom.current().nextInt(0, COLORS.length - 1);
                     if (i >= choosenIndex) i++;
@@ -55,6 +58,14 @@ public class WoolSystem {
 
                 map.level.setBlock(x, woolY, z, woolBlock, true, false);
             }
+        }
+
+        while (choosenBlocks < minBlocks) {
+            int x = ThreadLocalRandom.current().nextInt((int) map.min.x, (int) map.max.x);
+            int z = ThreadLocalRandom.current().nextInt((int) map.min.z, (int) map.max.z);
+            if (map.level.getBlock(x, woolY, z) instanceof BlockWool) continue;
+
+            map.level.setBlock(x, woolY, z, WOOLS.get(choosen), true, false);
         }
 
         return choosen;
