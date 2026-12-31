@@ -8,7 +8,6 @@ import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.minigames.sw.match.game.SWGame;
 import org.brlnsreb.minigames.sw.match.game.items.SWItemManager;
 import org.brlnsreb.utils.Cooldowns;
-import org.brlnsreb.utils.SimpleSpectatorForm;
 import org.brlnsreb.utils.config.Configs;
 import org.brlnsreb.utils.config.YamlUtil;
 import org.brlnsreb.utils.messages.ChatMsgs;
@@ -44,12 +43,10 @@ public class SWListenerAccess extends ListenerAccess {
     private static float weaponDamageFactor;
 
     private final SWGame game;
-    private final SimpleSpectatorForm spectatorForm;
 
     public SWListenerAccess(SWGame game) {
         super(game);
         this.game = game;
-        this.spectatorForm = new SimpleSpectatorForm(game);
 
         weaponDamageFactor = (float) Configs.getGlobalConfig().getDouble("match.game.weapon-damage-factor");
     }
@@ -59,18 +56,10 @@ public class SWListenerAccess extends ListenerAccess {
             if (!(item instanceof ItemFood foodItem)) return false;
             useFood(player, foodItem);
             game.updateNameTag(player);
-        } else if (player.isGameSpectator()) {
-            if (Cooldowns.checkOrAdd(player, SPECIAL_ITEMS_COOLDOWN_KEY, SPECIAL_ITEMS_COOLDOWN_MS)) {
-                return false;
-            }
-            switch (item.getId()) {
-                case Item.COMPASS -> spectatorForm.openSpectateForm(player);
-                case Item.CLOCK   -> spectatorForm.openActionsForm(player);
-                default -> { return false; }
-            }
+            return true;
         }
 
-        return true;
+        return super.onSpecialItemUse(player, item);
     }
 
     public boolean onChestOpening(CustomPlayer player, BlockChest chest) {

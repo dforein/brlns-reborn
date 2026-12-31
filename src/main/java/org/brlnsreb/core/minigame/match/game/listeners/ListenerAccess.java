@@ -6,6 +6,8 @@ import org.brlnsreb.core.minigame.match.game.Game;
 import org.brlnsreb.core.player.CustomPlayer;
 import org.brlnsreb.core.player.PlayerUtils;
 import org.brlnsreb.utils.Cooldowns;
+import org.brlnsreb.utils.SimpleSpectatorForm;
+import org.brlnsreb.utils.abstraction.SpectatorFormAbstract;
 import org.brlnsreb.utils.items.ItemManager;
 import org.powernukkitx.block.Block;
 import org.powernukkitx.block.BlockChest;
@@ -31,12 +33,33 @@ public class ListenerAccess {
     protected Set<CustomPlayer> players;
     protected Set<CustomPlayer> spectators;
 
+    protected final SpectatorFormAbstract spectatorForm;
+
     public ListenerAccess(Game game) {
+        this(game, new SimpleSpectatorForm(game));
+    }
+
+    public ListenerAccess(Game game, SpectatorFormAbstract spectatorForm) {
         this.players = game.getPlayers();
         this.spectators = game.getSpectators();
+        this.spectatorForm = spectatorForm;
     }
     
-    public boolean onSpecialItemUse(CustomPlayer player, Item item) { return false; }
+    public boolean onSpecialItemUse(CustomPlayer player, Item item) { 
+        if (!player.isGameSpectator()) return false;
+        if (Cooldowns.checkOrAdd(player, SPECIAL_ITEMS_COOLDOWN_KEY, SPECIAL_ITEMS_COOLDOWN_MS)) {
+            return false;
+        }
+
+        switch (item.getId()) {
+            case Item.COMPASS -> spectatorForm.openSpectateForm(player);
+            case Item.CLOCK   -> spectatorForm.openActionsForm(player);
+            default -> { return false; }
+        }
+        
+        return true;
+    }
+
     public boolean onChestOpening(CustomPlayer player, BlockChest chest) { return false; }
     public boolean onItemPickup(CustomPlayer player, EntityItem itemEntity) { return false; }
     public boolean onItemHeld(CustomPlayer player, PlayerItemHeldEvent event) { return true; }

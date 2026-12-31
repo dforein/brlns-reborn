@@ -33,12 +33,10 @@ public class MMListenerAccess extends ListenerAccess {
     private static float damageMultiplier;
 
     private final MMGame game;
-    private final MMSpectatorForm spectatorForm;
 
     public MMListenerAccess(MMGame game) {
-        super(game);
+        super(game, new MMSpectatorForm(game));
         this.game = game;
-        this.spectatorForm = new MMSpectatorForm(game);
 
         damageMultiplier = (float) this.game.getConfig().getDouble("game.murderer-damage-multiplier");
     }
