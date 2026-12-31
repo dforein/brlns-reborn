@@ -27,7 +27,7 @@ public class MainLobbyItemManager extends ItemManager {
     } 
 
     public boolean onSpecialItemUse(CustomPlayer player, Item item) {
-        if (Cooldowns.checkOrAdd(player, SPECIAL_ITEMS_COOLDOWN_KEY, SPECIAL_ITEMS_COOLDOWN_MS)) return false;
+        if (Cooldowns.checkOrAdd(player, SPECIAL_ITEMS_COOLDOWN_KEY, 200)) return false;
         
         switch (item.getId()) {
             case Item.ORANGE_DYE -> GamesForm.openForm(player);
