@@ -80,7 +80,7 @@ public abstract class ScoreboardAbstract {
     }
 
     protected void setLine(Scoreboard sb, UUID playerId, String text, int score) {
-        text = TextFormat.colorize(text);
+        text = TextFormat.colorize(text) + "§" + Integer.toHexString(score);
 
         Map<Integer, FakeScorer> playerMap = activeScorers.computeIfAbsent(playerId, k -> new HashMap<>());
         FakeScorer oldScorer = playerMap.get(score);
