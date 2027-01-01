@@ -13,7 +13,7 @@ import org.powernukkitx.utils.DyeColor;
 public class WoolSystem {
 
     private static final double probability = 0.09;
-    private static final int minBlocks = 3;
+    private static final int minBlocks = 5;
 
     private static final DyeColor[] COLORS = {
         DyeColor.BLACK, DyeColor.BLUE, DyeColor.BROWN, DyeColor.CYAN,
@@ -66,6 +66,7 @@ public class WoolSystem {
             if (map.level.getBlock(x, woolY, z) instanceof BlockWool) continue;
 
             map.level.setBlock(x, woolY, z, WOOLS.get(choosen), true, false);
+            choosenBlocks++;
         }
 
         return choosen;
